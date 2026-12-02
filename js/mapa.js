@@ -3,58 +3,58 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             id: "104",
             nombre: "Edificio - Los Olivos",
-            ubicacion: "Av. Alfredo Mendiola · Departamento Familiar",
+            ubicacion: "Av. Alfredo Mendiola 3698 · Los Olivos",
             nivel: "critico",
             etiqueta: "Riesgo Crítico",
             puntaje: "92/100",
             fecha: "10/10/2026",
             descripcion: "Fisura diagonal crítica detectada en muro portante. Requiere intervención inmediata.",
-            lat: -11.9915,
-            lng: -77.0631
+            lat: -11.9918,
+            lng: -77.0628
         },
         {
             id: "103",
             nombre: "Puente Primavera",
-            ubicacion: "Santiago de Surco · Estribo Norte",
+            ubicacion: "Panamericana Sur con Av. Primavera · Surco",
             nivel: "critico",
             etiqueta: "Riesgo Crítico",
             puntaje: "88/100",
             fecha: "08/10/2026",
             descripcion: "Grieta longitudinal en viga de apoyo con desprendimiento superficial de concreto.",
-            lat: -12.1105,
-            lng: -76.9792
+            lat: -12.1103,
+            lng: -76.9776
         },
         {
             id: "102",
             nombre: "Pista Nueva - Tramo B",
-            ubicacion: "Av. Salvador Allende · Muro de Contención",
+            ubicacion: "Av. Salvador Allende · San Juan de Miraflores",
             nivel: "moderado",
             etiqueta: "Riesgo Moderado",
             puntaje: "62/100",
             fecha: "05/10/2026",
             descripcion: "Fisuración leve por retracción térmica. Programar monitoreo quincenal.",
-            lat: -12.1568,
-            lng: -76.9685
+            lat: -12.1582,
+            lng: -76.9688
         },
         {
             id: "101",
             nombre: "Puente Santa Anita",
-            ubicacion: "Av. Nicolás Ayllón · Pilar Central",
+            ubicacion: "Carretera Central con Evitamiento · Santa Anita",
             nivel: "estable",
             etiqueta: "Estable",
             puntaje: "18/100",
             fecha: "01/10/2026",
             descripcion: "Estructura sin patologías activas tras refuerzo estructural.",
-            lat: -12.0432,
-            lng: -76.9718
+            lat: -12.0548,
+            lng: -76.9735
         }
     ];
 
     // Inicializar mapa centrado en Lima Metropolitana
     const mapa = L.map("mapa-leaflet").setView([-12.065, -77.015], 12);
 
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
-        attribution: "Tiles &copy; Esri &mdash; OpenStreetMap contributors",
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
         maxZoom: 19
     }).addTo(mapa);
 
@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
             marcador.on("click", () => {
                 actualizarTarjeta(item);
                 renderizarPines();
+                mapa.flyTo([item.lat, item.lng], 16, { duration: 0.8 });
             });
         });
     }
