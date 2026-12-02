@@ -823,3 +823,248 @@ body.alto-contraste textarea {
     display: none !important;
   }
 }
+
+/* burbuja flotante */
+.fab-inspeccion {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .barra-superior .boton-naranja-top {
+    display: none;
+  }
+
+  .fab-inspeccion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #FF6B00;
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    border: none;
+    box-shadow: 0 6px 18px rgba(255, 107, 0, 0.45);
+    cursor: pointer;
+    z-index: 950;
+  }
+
+  .fab-inspeccion:active {
+    transform: scale(0.93);
+    background-color: #E05E00;
+  }
+}
+
+.sim-camara-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #FFFFFF;
+  z-index: 2000;
+}
+
+.sim-camara-overlay.activo {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-camara-telefono {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+#sim-paso-1,
+#sim-paso-2,
+#sim-paso-3 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-header-azul {
+  background: #103766;
+  color: #FFFFFF;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sim-btn-icono {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.sim-visor {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.sim-visor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sim-marco-guia {
+  position: absolute;
+  inset: 28px;
+  border: 2px dashed rgba(255, 107, 0, 0.85);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.sim-controles-camara {
+  background: #103766;
+  padding: 22px 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-shrink: 0;
+}
+
+.sim-disparador {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 4px solid #103766;
+  outline: 3px solid #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.sim-disparador:active {
+  transform: scale(0.92);
+}
+
+.sim-pantalla-carga {
+  flex: 1;
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.sim-barra-progreso {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.sim-barra-relleno {
+  width: 0%;
+  height: 100%;
+  background: #FF6B00;
+  transition: width 1.6s ease-in-out;
+}
+
+.sim-resultado-body {
+  flex: 1;
+  padding: 18px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.sim-badge-captura {
+  align-self: flex-start;
+  background: #103766;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.sim-foto-analizada {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.sim-foto-analizada img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sim-trazo-ia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sim-tarjeta-diagnostico {
+  background: #F1F5F9;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.sim-barra-tricolor {
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16A34A 0% 35%, #F59E0B 35% 70%, #DC2626 70% 100%);
+  margin: 10px 0;
+  position: relative;
+}
+
+.sim-marcador-puntaje {
+  position: absolute;
+  right: 8%;
+  top: -3px;
+  width: 3px;
+  height: 15px;
+  background: #FFFFFF;
+}
+
+.sim-btn-guardar {
+  width: 100%;
+  padding: 16px;
+  border-radius: 999px;
+  background: #FF6B00;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}

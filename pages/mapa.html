@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisuraGuard - Mapa de Estructuras</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/mapa.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+
+<body>
+
+    <div class="diseno-aplicacion">
+        <!-- Barra Lateral Izquierda -->
+        <aside class="barra-lateral" id="barra-lateral">
+            <div class="marca-barra-lateral">
+                <div class="logo-marca">Fisura<span>Guard</span></div>
+            </div>
+
+            <div class="menu-barra-lateral">
+                <span class="subtitulo-menu">Menu principal</span>
+                <nav class="lista-navegacion">
+                    <a href="dashboard.html" class="elemento-navegacion">
+                        <img src="../assets/icons/dashboard.png" alt="Dashboard" class="icono-navegacion">
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="proyectos.html" class="elemento-navegacion">
+                        <img src="../assets/icons/proyectos.png" alt="Proyectos" class="icono-navegacion">
+                        <span>Proyectos</span>
+                    </a>
+
+                    <a href="mapa.html" class="elemento-navegacion activo">
+                        <img src="../assets/icons/mapa.png" alt="Mapa" class="icono-navegacion">
+                        <span>Mapa</span>
+                    </a>
+
+                    <a href="reportes.html" class="elemento-navegacion">
+                        <img src="../assets/icons/reportes.png" alt="Reportes" class="icono-navegacion">
+                        <span>Reportes</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="usuario-barra-lateral" id="boton-cerrar-sesion" title="Cerrar sesión">
+                <div class="circulo-avatar">
+                    <img src="../assets/icons/avatar.png" alt="Usuario" class="imagen-avatar">
+                </div>
+                <div class="datos-usuario">
+                    <strong>Angelo</strong>
+                    <span>Ing supervisor</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="area-principal">
+            <header class="barra-superior">
+                <div class="izquierda-barra-superior">
+                    <button class="boton-menu-movil" id="boton-menu-movil" aria-label="Abrir menú">☰</button>
+                    <div class="titulos-barra-superior">
+                        <span>Geolocalización de Obras</span>
+                        <h2>Mapa de Estructuras</h2>
+                    </div>
+                </div>
+
+                <div class="acciones-barra-superior">
+                    <button type="button" class="boton-campana" id="boton-campana" aria-label="Notificaciones">
+                        <img src="../assets/icons/campana.png" alt="Notificaciones" class="icono-campana">
+                    </button>
+                    <button type="button" class="boton-primario" id="boton-nueva-inspeccion">+ Nueva inspeccion</button>
+                </div>
+            </header>
+
+            <main class="contenido-panel">
+                <!-- Filtros por severidad-->
+                <section class="barra-filtros-mapa">
+                    <div class="grupo-chips-mapa" id="filtros-mapa">
+                        <button type="button" class="chip-mapa activo" data-nivel="todos">Todos (4)</button>
+                        <button type="button" class="chip-mapa" data-nivel="critico">
+                            <span class="punto-leyenda rojo"></span> Crítico (2)
+                        </button>
+                        <button type="button" class="chip-mapa" data-nivel="moderado">
+                            <span class="punto-leyenda amarillo"></span> Moderado (1)
+                        </button>
+                        <button type="button" class="chip-mapa" data-nivel="estable">
+                            <span class="punto-leyenda verde"></span> Estable (1)
+                        </button>
+                    </div>
+                    <span class="texto-ayuda-mapa">Haz clic en un marcador para ver el estado estructural</span>
+                </section>
+
+                <!-- Mapa interactivo real -->
+                <section class="contenedor-mapa-interactivo">
+                    <div id="mapa-leaflet" class="lienzo-leaflet"></div>
+
+                    <aside class="tarjeta-detalle-pin" id="tarjeta-detalle-pin">
+                        <div class="cabecera-pin">
+                            <span class="etiqueta-riesgo critico" id="pin-badge">Riesgo Crítico</span>
+                            <strong class="puntaje-pin" id="pin-puntaje">92/100</strong>
+                        </div>
+                        <h2 id="pin-titulo">Edificio - Los Olivos</h2>
+                        <p class="sub-pin" id="pin-ubicacion">Av. Alfredo Mendiola · Departamento Familiar</p>
+                        <p class="desc-pin" id="pin-descripcion">
+                            Fisura diagonal crítica detectada en muro portante. Requiere intervención inmediata.
+                        </p>
+                        <div class="pie-pin">
+                            <span id="pin-fecha">Última rev: 10/10/2026</span>
+                            <a href="inspeccion.html" class="btn-ver-pin" id="pin-enlace">Ver inspección #104</a>
+                        </div>
+                    </aside>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/accionesBarra.js"></script>
+    <script src="../js/mapa.js"></script>
+</body>
+
+</html>

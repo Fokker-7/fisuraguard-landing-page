@@ -214,3 +214,131 @@ document.addEventListener('DOMContentLoaded', () => {
     simularSubida(Array.from(inputArchivo.files).map((f) => f.name));
   });
 });
+
+// --- Boton + simulación de cámara móvil ---
+document.addEventListener("DOMContentLoaded", () => {
+  const fabBtn = document.createElement("button");
+  fabBtn.className = "fab-inspeccion";
+  fabBtn.id = "btn-fab-inspeccion";
+  fabBtn.type = "button";
+  fabBtn.setAttribute("aria-label", "Nueva inspección");
+  fabBtn.textContent = "+";
+  document.body.appendChild(fabBtn);
+
+  const rutaGrieta = "../assets/images/grieta.png";
+
+  const modalHTML = `
+    <div class="sim-camara-overlay" id="modal-simulador-camara">
+      <div class="sim-camara-telefono">
+        
+        <div id="sim-paso-1">
+          <div class="sim-header-azul">
+            <button type="button" class="sim-btn-icono" id="sim-cerrar-1">✕</button>
+            <span>Nueva inspección</span>
+            <button type="button" class="sim-btn-icono" id="sim-flash" title="Flash">⚡</button>
+          </div>
+          <div class="sim-visor">
+            <img id="sim-img-preview" src="${rutaGrieta}" alt="Cámara en vivo">
+            <div class="sim-marco-guia"></div>
+          </div>
+          <div class="sim-controles-camara">
+            <button type="button" class="sim-btn-icono" id="sim-galeria" title="Galería">🖼️</button>
+            <button type="button" class="sim-disparador" id="sim-tomar-foto" aria-label="Tomar foto"></button>
+            <button type="button" class="sim-btn-icono" id="sim-rotar" title="Enfocar">↻</button>
+          </div>
+        </div>
+
+        <div id="sim-paso-2" style="display:none;">
+          <div class="sim-pantalla-carga">
+            <strong style="color:#103766; font-size:22px;">Fisura<span style="color:#FF6B00;">Guard</span></strong>
+            <div style="font-size:60px;">☁️</div>
+            <h3 style="color:#FF6B00; margin:0; font-size:20px;">Analizando estructuralmente</h3>
+            <p style="color:#334155; font-size:15px; margin:0; max-width:300px;">
+              Nuestro modelo está analizando para detectar daños y calcular su severidad.
+            </p>
+            <div class="sim-barra-progreso">
+              <div class="sim-barra-relleno" id="sim-barra-fill"></div>
+            </div>
+            <span style="color:#FF6B00; font-size:14px; font-weight:600;">Detectando patrones...</span>
+          </div>
+        </div>
+
+        <div id="sim-paso-3" style="display:none;">
+          <div class="sim-header-azul" style="background:#FFFFFF; color:#103766; border-bottom:1px solid #E2E8F0;">
+            <button type="button" class="sim-btn-icono" style="color:#103766;" id="sim-volver-1">‹</button>
+            <span>Resultados de la inspección</span>
+            <span style="color:#16A34A; font-size:20px;">✔</span>
+          </div>
+          <div class="sim-resultado-body">
+            <span class="sim-badge-captura">Captura analizada</span>
+            <div class="sim-foto-analizada">
+              <img id="sim-img-resultado" src="${rutaGrieta}" alt="Resultado IA">
+                <svg class="sim-trazo-ia" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <!-- Halo de mapa de calor (rojo) -->
+                  <polyline fill="none" stroke="rgba(255, 0, 0, 0.35)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"
+                    points="31,100 36,92 41,85 45,76 47,64 52,60 61,57 71,54 78,46 80,26 91,14 100,11" />
+                  <!-- Línea principal crítica (rojo) -->
+                  <polyline fill="none" stroke="#FF0000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                    points="31,100 36,92 41,85 45,76 47,64 52,60 61,57 71,54 78,46 80,26 91,14 100,11" />
+                  <!-- Halo secundario (amarillo) -->
+                  <polyline fill="none" stroke="rgba(250, 204, 21, 0.35)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
+                    points="43,72 45,56 49,47 56,43 65,37 70,29 76,30" />
+                  <!-- Línea secundaria (amarillo) -->
+                  <polyline fill="none" stroke="#FACC15" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"
+                    points="43,72 45,56 49,47 56,43 65,37 70,29 76,30" />
+                </svg>
+            </div>
+            <div class="sim-tarjeta-diagnostico">
+              <strong style="color:#0F172A; font-size:16px;">Fisura crítica en una casa</strong>
+              <div class="sim-barra-tricolor">
+                <div class="sim-marcador-puntaje"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:700; color:#DC2626;">
+                <span>Acción inmediata requerida</span>
+                <span style="font-size:17px;">92/100</span>
+              </div>
+            </div>
+            <button type="button" class="sim-btn-guardar" id="sim-btn-guardar">Guardar y sincronizar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+  const modal = document.getElementById("modal-simulador-camara");
+  const paso1 = document.getElementById("sim-paso-1");
+  const paso2 = document.getElementById("sim-paso-2");
+  const paso3 = document.getElementById("sim-paso-3");
+  const barraFill = document.getElementById("sim-barra-fill");
+
+  function abrirSimuladorMovil() {
+    paso1.style.display = "flex";
+    paso2.style.display = "none";
+    paso3.style.display = "none";
+    barraFill.style.width = "0%";
+    modal.classList.add("activo");
+  }
+
+  fabBtn.addEventListener("click", abrirSimuladorMovil);
+
+  document.getElementById("sim-tomar-foto").addEventListener("click", () => {
+    paso1.style.display = "none";
+    paso2.style.display = "flex";
+    setTimeout(() => { barraFill.style.width = "100%"; }, 50);
+
+    setTimeout(() => {
+      paso2.style.display = "none";
+      paso3.style.display = "flex";
+    }, 1700);
+  });
+
+  document.getElementById("sim-btn-guardar").addEventListener("click", () => {
+    modal.classList.remove("activo");
+    window.location.href = "inspeccion.html";
+  });
+
+  document.getElementById("sim-cerrar-1").addEventListener("click", () => modal.classList.remove("activo"));
+  document.getElementById("sim-volver-1").addEventListener("click", abrirSimuladorMovil);
+});
