@@ -65,6 +65,57 @@ document.addEventListener('DOMContentLoaded', () => {
         </form>
       </div>
     </div>
+
+    <!--  HU-05: Gestión del perfil profesional -->
+    <div id="modal-perfil-comun" class="fondo-modal-global oculto">
+      <div class="caja-modal-global">
+        <div class="cabecera-modal-global">
+          <div>
+            <span class="etiqueta-seccion">PERFIL PROFESIONAL</span>
+            <h3>Mis datos oficiales</h3>
+          </div>
+          <button type="button" class="boton-cerrar-global" id="cerrar-perfil-comun">✕</button>
+        </div>
+
+        <div id="alerta-perfil-comun" class="alerta-inline oculto"></div>
+
+        <form id="form-perfil-comun" novalidate>
+          <div class="campo-modal">
+            <label for="perf-nombres-comun">Nombres y apellidos *</label>
+            <input type="text" id="perf-nombres-comun" required>
+          </div>
+
+          <div class="fila-dos-cols">
+            <div class="campo-modal">
+              <label for="perf-correo-comun">Correo (no editable)</label>
+              <input type="email" id="perf-correo-comun" disabled>
+            </div>
+            <div class="campo-modal">
+              <label for="perf-rol-comun">Rol (no editable)</label>
+              <input type="text" id="perf-rol-comun" disabled>
+            </div>
+          </div>
+
+          <div class="fila-dos-cols">
+            <div class="campo-modal">
+              <label for="perf-cip-comun">Colegiatura (CIP) *</label>
+              <input type="text" id="perf-cip-comun" required>
+            </div>
+            <div class="campo-modal">
+              <label for="perf-entidad-comun">Entidad u organización *</label>
+              <input type="text" id="perf-entidad-comun" required>
+            </div>
+          </div>
+
+          <p class="nota-pequena">Los cambios se aplicarán a los informes técnicos que generes a partir de ahora.</p>
+
+          <div class="acciones-modal-global">
+            <button type="button" class="boton-peligro-suave" id="btn-cerrar-sesion-perfil">Cerrar sesión</button>
+            <button type="submit" class="boton-primario">Guardar cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
   `;
   document.body.appendChild(contenedor);
 
@@ -212,5 +263,109 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     simularSubida(Array.from(inputArchivo.files).map((f) => f.name));
+  });
+
+  // --- PERFIL PROFESIONAL (HU-05) Y CERRAR SESIÓN ---
+  const usuarioBase = JSON.parse(sessionStorage.getItem('usuarioActivo') || 'null') || {
+    nombres: 'Angelo Paredes',
+    correo: 'angelo@fisuraguard.pe',
+    rol: 'supervisor',
+    cip: '210455',
+    entidad: 'Constructora Andina SAC'
+  };
+
+  // Perfil en memoria 
+  const perfilActual = {
+    nombres: usuarioBase.nombres || 'Angelo Paredes',
+    correo: usuarioBase.correo || 'angelo@fisuraguard.pe',
+    rol: usuarioBase.rol || 'supervisor',
+    cip: usuarioBase.cip || '210455',
+    entidad: usuarioBase.entidad || 'Constructora Andina SAC'
+  };
+
+  function textoRol(rol) {
+    if (rol === 'supervisor') return 'Ing. supervisor';
+    if (rol === 'inspector') return 'Ing. inspector';
+    if (rol === 'brigadista') return 'Brigadista';
+    return rol;
+  }
+
+  const bloqueUsuario = document.getElementById('boton-cerrar-sesion');
+  const modalPerfil = document.getElementById('modal-perfil-comun');
+  const formPerfil = document.getElementById('form-perfil-comun');
+  const alertaPerfil = document.getElementById('alerta-perfil-comun');
+  const inpNombres = document.getElementById('perf-nombres-comun');
+  const inpCorreo = document.getElementById('perf-correo-comun');
+  const inpRol = document.getElementById('perf-rol-comun');
+  const inpCip = document.getElementById('perf-cip-comun');
+  const inpEntidad = document.getElementById('perf-entidad-comun');
+
+  function actualizarSidebarUsuario() {
+    if (!bloqueUsuario) return;
+    const strong = bloqueUsuario.querySelector('strong');
+    const span = bloqueUsuario.querySelector('span');
+    if (strong) strong.textContent = perfilActual.nombres.split(' ')[0];
+    if (span) span.textContent = textoRol(perfilActual.rol);
+    bloqueUsuario.title = 'Ver perfil profesional o cerrar sesión';
+  }
+
+  function limpiarBordesPerfil() {
+    [inpNombres, inpCip, inpEntidad].forEach((el) => {
+      el.style.borderColor = '';
+    });
+  }
+
+  if (bloqueUsuario) {
+    actualizarSidebarUsuario();
+    bloqueUsuario.addEventListener('click', () => {
+      alertaPerfil.className = 'alerta-inline oculto';
+      limpiarBordesPerfil();
+      inpNombres.value = perfilActual.nombres;
+      inpCorreo.value = perfilActual.correo;
+      inpRol.value = textoRol(perfilActual.rol);
+      inpCip.value = perfilActual.cip;
+      inpEntidad.value = perfilActual.entidad;
+      modalPerfil.classList.remove('oculto');
+    });
+  }
+
+  document.getElementById('cerrar-perfil-comun').addEventListener('click', () => {
+    modalPerfil.classList.add('oculto');
+  });
+  modalPerfil.addEventListener('click', (e) => {
+    if (e.target === modalPerfil) modalPerfil.classList.add('oculto');
+  });
+
+  document.getElementById('btn-cerrar-sesion-perfil').addEventListener('click', () => {
+    sessionStorage.removeItem('usuarioActivo');
+    window.location.href = 'inicioSesion.html';
+  });
+
+  formPerfil.addEventListener('submit', (e) => {
+    e.preventDefault();
+    limpiarBordesPerfil();
+
+    const nombres = inpNombres.value.trim();
+    const cip = inpCip.value.trim();
+    const entidad = inpEntidad.value.trim();
+
+    let faltante = null;
+    if (!nombres) { inpNombres.style.borderColor = '#D32F2F'; faltante = 'nombres'; }
+    if (!cip) { inpCip.style.borderColor = '#D32F2F'; faltante = faltante || 'número de CIP'; }
+    if (!entidad) { inpEntidad.style.borderColor = '#D32F2F'; faltante = faltante || 'entidad u organización'; }
+
+    if (faltante) {
+      alertaPerfil.textContent = `Completa el campo obligatorio faltante (${faltante}).`;
+      alertaPerfil.className = 'alerta-inline error';
+      return;
+    }
+
+    perfilActual.nombres = nombres;
+    perfilActual.cip = cip;
+    perfilActual.entidad = entidad;
+    actualizarSidebarUsuario();
+
+    alertaPerfil.textContent = 'Perfil actualizado correctamente.';
+    alertaPerfil.className = 'alerta-inline exito';
   });
 });

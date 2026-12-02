@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const botonvistaprevia = document.getElementById('boton-abrir-modal');
   const botonConfirmarPdf = document.getElementById('boton-confirmar-pdf');
   const botonCancelarPdf = document.getElementById('boton-cancelar-pdf');
-  const botonCerrarSesion = document.getElementById('boton-cerrar-sesion');
 
   // Estado simple solo en memoria (se reinicia al recargar)
   let severidad = 'critico';
@@ -181,12 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
   botonConfirmarPdf.addEventListener('click', () => {
     cerrarModal();
     alert('Informe técnico #104 descargado correctamente en formato PDF.');
-  });
-
-  // Cerrar sesión
-  botonCerrarSesion.addEventListener('click', () => {
-    sessionStorage.removeItem('usuarioActivo');
-    window.location.href = 'inicioSesion.html';
   });
 
   actualizarVisor();

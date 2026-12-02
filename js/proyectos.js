@@ -36,19 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  // Barra lateral común
+  // Menú móvil
   const barraLateral = document.getElementById('barra-lateral');
   const botonMenuMovil = document.getElementById('boton-menu-movil');
-  const botonCerrarSesion = document.getElementById('boton-cerrar-sesion');
-  const usuario = JSON.parse(sessionStorage.getItem('usuarioActivo') || 'null') || { nombres: 'Angelo', rol: 'supervisor' };
-
-  if (botonCerrarSesion) {
-    botonCerrarSesion.querySelector('strong').textContent = usuario.nombres;
-    botonCerrarSesion.addEventListener('click', () => {
-      sessionStorage.removeItem('usuarioActivo');
-      window.location.href = 'inicioSesion.html';
-    });
-  }
   if (botonMenuMovil && barraLateral) {
     botonMenuMovil.addEventListener('click', (e) => {
       e.stopPropagation();
