@@ -50,19 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
     alert('Informe técnico #104 descargado correctamente en formato PDF.');
   });
 
-  // Botones de la barra superior
-  if (botonCampana) {
-    botonCampana.addEventListener('click', () => {
-      alert('Estás revisando la alerta crítica de la Inspección #104.');
-    });
-  }
-
-  if (botonNuevaInspeccion) {
-    botonNuevaInspeccion.addEventListener('click', () => {
-      alert('Ya te encuentras en el detalle de la Inspección #104.');
-    });
-  }
-
   // cerrar sesion
   botonCerrarSesion.addEventListener('click', () => {
     localStorage.removeItem('usuarioActivo');

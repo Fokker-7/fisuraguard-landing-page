@@ -288,3 +288,109 @@
     font-size: 2.4rem;
   }
 }
+
+/* Complementos simples para gráficos, alertas y ranking (HU-34, HU-39, HU-40) */
+.barra-filtro-panel {
+  flex-wrap: wrap;
+}
+
+.lista-barras-horizontales {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 18px;
+}
+
+.fila-barra-h {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fila-barra-h-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--azul-marino);
+}
+
+.pista-h {
+  height: 8px;
+  background-color: #DCDFE4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.relleno-h {
+  height: 100%;
+  background-color: var(--azul-marino);
+  border-radius: 999px;
+}
+
+.cabecera-ranking {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lista-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.item-ranking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid #D5DCE6;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+.item-ranking-izq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.item-ranking-izq strong {
+  color: var(--azul-marino);
+  display: block;
+}
+
+.item-ranking-izq small {
+  color: var(--texto-2);
+  font-size: 0.76rem;
+}
+
+.pie-ranking {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.btn-revisar-inline {
+  margin-left: auto;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: var(--azul-marino);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-revisar-inline:hover {
+  background-color: var(--azul-marino);
+  color: #FFFFFF;
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FisuraGuard - Proyectos</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/vistas.css">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+
+  <div class="diseno-aplicacion">
+    <aside class="barra-lateral" id="barra-lateral">
+      <div class="marca-barra-lateral">
+        <div class="logo-marca">Fisura<span>Guard</span></div>
+      </div>
+
+      <div class="menu-barra-lateral">
+        <span class="subtitulo-menu">Menu principal</span>
+        <nav class="lista-navegacion">
+          <a href="dashboard.html" class="elemento-navegacion">
+            <img src="../assets/icons/dashboard.png" alt="Dashboard" class="icono-navegacion">
+            <span>Dashboard</span>
+          </a>
+          <a href="proyectos.html" class="elemento-navegacion activo">
+            <img src="../assets/icons/proyectos.png" alt="Proyectos" class="icono-navegacion">
+            <span>Proyectos</span>
+          </a>
+          <a href="#" class="elemento-navegacion">
+            <img src="../assets/icons/mapa.png" alt="Mapa" class="icono-navegacion">
+            <span>Mapa</span>
+          </a>
+          <a href="reportes.html" class="elemento-navegacion">
+            <img src="../assets/icons/reportes.png" alt="Reportes" class="icono-navegacion">
+            <span>Reportes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="usuario-barra-lateral" id="boton-cerrar-sesion" title="Perfil y cerrar sesión">
+        <div class="circulo-avatar">
+          <img src="../assets/icons/avatar.png" alt="Usuario" class="imagen-avatar">
+        </div>
+        <div class="datos-usuario">
+          <strong>Angelo</strong>
+          <span>Ing supervisor</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="area-principal">
+      <header class="barra-superior">
+        <div class="izquierda-barra-superior">
+          <button class="boton-menu-movil" id="boton-menu-movil" aria-label="Abrir menú">☰</button>
+          <div class="titulos-barra-superior">
+            <span>Gestión de Obras</span>
+            <h2>Proyectos y Estructuras</h2>
+          </div>
+        </div>
+
+        <div class="acciones-barra-superior">
+          <button type="button" class="boton-campana" id="boton-campana" aria-label="Notificaciones">
+            <img src="../assets/icons/campana.png" alt="Notificaciones" class="icono-campana">
+          </button>
+          <button type="button" class="boton-primario" id="boton-nueva-inspeccion">+ Nueva inspeccion</button>
+        </div>
+      </header>
+
+      <main class="contenido-pagina">
+        <div class="barra-acciones-vista">
+          <div>
+            <span class="etiqueta-seccion">REPOSITORIO DE OBRAS</span>
+            <p class="nota-pequena">Selecciona un proyecto para registrar estructuras y asignar inspectores.</p>
+          </div>
+          <button type="button" class="boton-primario" id="btn-abrir-nuevo-proyecto">+ Nuevo proyecto</button>
+        </div>
+
+        <div class="cuadricula-proyectos">
+          <!-- Lista de proyectos (HU-07) -->
+          <section class="tarjeta-simple">
+            <h3>Proyectos activos</h3>
+            <div id="lista-proyectos" class="lista-proyectos-col"></div>
+          </section>
+
+          <!-- Detalle: Estructuras (HU-08) + Inspectores (HU-09) -->
+          <section class="panel-detalle-proyecto" id="panel-detalle-proyecto">
+            <div class="tarjeta-simple">
+              <div class="cabecera-subpanel">
+                <div>
+                  <span class="etiqueta-seccion" id="det-prj-entidad">ENTIDAD</span>
+                  <h3 id="det-prj-nombre" style="margin-bottom:2px;">Selecciona un proyecto</h3>
+                  <small class="nota-pequena" id="det-prj-meta"></small>
+                </div>
+                <span class="chip-sev chip-leve" id="det-prj-estado">Activo</span>
+              </div>
+            </div>
+
+            <!-- HU-08: Estructuras del proyecto -->
+            <div class="tarjeta-simple">
+              <div class="cabecera-subpanel">
+                <h3 style="margin:0;">Estructuras asociadas</h3>
+                <button type="button" class="boton-primario-sm" id="btn-nueva-estructura">+ Registrar estructura</button>
+              </div>
+              <div id="lista-estructuras" class="lista-items-simple"></div>
+            </div>
+
+            <!-- HU-09: Asignación de inspectores -->
+            <div class="tarjeta-simple">
+              <h3>Inspectores y brigadistas asignados</h3>
+              <div class="buscador-inline">
+                <input type="text" id="input-buscar-inspector" placeholder="Buscar por nombre o correo (ej. manuel@fisuraguard.pe)">
+                <button type="button" class="boton-primario-sm" id="btn-asignar-inspector">Asignar</button>
+              </div>
+              <div id="alerta-asignacion" class="alerta-inline oculto"></div>
+              <div id="lista-inspectores-proyecto" class="lista-items-simple"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!--  HU-07: Crear proyecto -->
+  <div id="modal-proyecto" class="fondo-modal-global oculto">
+    <div class="caja-modal-global">
+      <div class="cabecera-modal-global">
+        <div>
+          <span class="etiqueta-seccion">NUEVA OBRA</span>
+          <h3>Crear proyecto de inspección</h3>
+        </div>
+        <button type="button" class="boton-cerrar-global" id="cerrar-modal-proyecto">✕</button>
+      </div>
+      <div id="alerta-proyecto" class="alerta-inline oculto"></div>
+      <form id="form-nuevo-proyecto" novalidate>
+        <div class="campo-modal">
+          <label for="prj-nombre">Nombre del proyecto *</label>
+          <input type="text" id="prj-nombre" placeholder="Ej. Puente Los Andes" required>
+        </div>
+        <div class="campo-modal">
+          <label for="prj-entidad">Entidad responsable *</label>
+          <input type="text" id="prj-entidad" placeholder="Ej. Constructora Andina SAC" required>
+        </div>
+        <div class="fila-dos-cols">
+          <div class="campo-modal">
+            <label for="prj-tipo">Tipo de infraestructura *</label>
+            <select id="prj-tipo">
+              <option value="Puente">Puente</option>
+              <option value="Carretera">Carretera</option>
+              <option value="Muro de contención">Muro de contención</option>
+              <option value="Losa">Losa</option>
+              <option value="Edificación">Edificación</option>
+            </select>
+          </div>
+          <div class="campo-modal">
+            <label for="prj-ubicacion">Ubicación referencial *</label>
+            <input type="text" id="prj-ubicacion" placeholder="Ej. Miraflores, Lima" required>
+          </div>
+        </div>
+        <div class="acciones-modal-global">
+          <button type="button" class="boton-secundario-sm" id="cancelar-modal-proyecto">Cancelar</button>
+          <button type="submit" class="boton-primario">Crear proyecto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!--  HU-08: Registrar y editar estructura -->
+  <div id="modal-estructura" class="fondo-modal-global oculto">
+    <div class="caja-modal-global">
+      <div class="cabecera-modal-global">
+        <div>
+          <span class="etiqueta-seccion">ACTIVO DEL PROYECTO</span>
+          <h3 id="titulo-modal-estructura">Registrar estructura</h3>
+        </div>
+        <button type="button" class="boton-cerrar-global" id="cerrar-modal-estructura">✕</button>
+      </div>
+      <div id="alerta-estructura" class="alerta-inline oculto"></div>
+      <form id="form-estructura" novalidate>
+        <input type="hidden" id="est-id-editar">
+        <div class="fila-dos-cols">
+          <div class="campo-modal">
+            <label for="est-codigo">Código *</label>
+            <input type="text" id="est-codigo" placeholder="Ej. PT-05" required>
+          </div>
+          <div class="campo-modal">
+            <label for="est-tipo">Tipo de estructura *</label>
+            <select id="est-tipo">
+              <option value="Puente">Puente</option>
+              <option value="Muro de contención">Muro de contención</option>
+              <option value="Losa">Losa</option>
+              <option value="Tramo de vía">Tramo de vía</option>
+              <option value="Edificación">Edificación</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo-modal">
+          <label for="est-nombre">Nombre de la estructura *</label>
+          <input type="text" id="est-nombre" placeholder="Ej. Torre B - Ala Sur" required>
+        </div>
+        <div class="campo-modal">
+          <label for="est-ubicacion">Ubicación referencial *</label>
+          <input type="text" id="est-ubicacion" placeholder="Ej. Sector Norte, Bloque A" required>
+        </div>
+        <div class="acciones-modal-global">
+          <button type="button" class="boton-secundario-sm" id="cancelar-modal-estructura">Cancelar</button>
+          <button type="submit" class="boton-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/accionesBarra.js"></script>
+  <script src="../js/proyectos.js"></script>
+</body>
+</html>

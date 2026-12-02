@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FisuraGuard - Repositorio de Reportes</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/vistas.css">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+
+  <div class="diseno-aplicacion">
+    <aside class="barra-lateral" id="barra-lateral">
+      <div class="marca-barra-lateral">
+        <div class="logo-marca">Fisura<span>Guard</span></div>
+      </div>
+
+      <div class="menu-barra-lateral">
+        <span class="subtitulo-menu">Menu principal</span>
+        <nav class="lista-navegacion">
+          <a href="dashboard.html" class="elemento-navegacion">
+            <img src="../assets/icons/dashboard.png" alt="Dashboard" class="icono-navegacion">
+            <span>Dashboard</span>
+          </a>
+          <a href="proyectos.html" class="elemento-navegacion">
+            <img src="../assets/icons/proyectos.png" alt="Proyectos" class="icono-navegacion">
+            <span>Proyectos</span>
+          </a>
+          <a href="#" class="elemento-navegacion">
+            <img src="../assets/icons/mapa.png" alt="Mapa" class="icono-navegacion">
+            <span>Mapa</span>
+          </a>
+          <a href="reportes.html" class="elemento-navegacion activo">
+            <img src="../assets/icons/reportes.png" alt="Reportes" class="icono-navegacion">
+            <span>Reportes</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="usuario-barra-lateral" id="boton-cerrar-sesion" title="Perfil y cerrar sesión">
+        <div class="circulo-avatar">
+          <img src="../assets/icons/avatar.png" alt="Usuario" class="imagen-avatar">
+        </div>
+        <div class="datos-usuario">
+          <strong>Angelo</strong>
+          <span>Ing supervisor</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="area-principal">
+      <header class="barra-superior">
+        <div class="izquierda-barra-superior">
+          <button class="boton-menu-movil" id="boton-menu-movil" aria-label="Abrir menú">☰</button>
+          <div class="titulos-barra-superior">
+            <span>Repositorio Central</span>
+            <h2>Inspecciones y Reportes</h2>
+          </div>
+        </div>
+
+        <div class="acciones-barra-superior">
+          <button type="button" class="boton-campana" id="boton-campana" aria-label="Notificaciones">
+            <img src="../assets/icons/campana.png" alt="Notificaciones" class="icono-campana">
+          </button>
+          <button type="button" class="boton-primario" id="boton-nueva-inspeccion">+ Nueva inspeccion</button>
+        </div>
+      </header>
+
+      <main class="contenido-pagina">
+        <!-- Filtros combinables en vivo (HU-35) -->
+        <section class="panel-filtro-bar">
+          <div>
+            <label for="f-proyecto">Proyecto</label>
+            <select id="f-proyecto"></select>
+          </div>
+          <div>
+            <label for="f-severidad">Severidad</label>
+            <select id="f-severidad">
+              <option value="todos">Todas</option>
+              <option value="critico">Crítico</option>
+              <option value="moderado">Moderado</option>
+              <option value="leve">Leve</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-tipo">Tipo de daño</label>
+            <select id="f-tipo">
+              <option value="todos">Todos</option>
+              <option value="Fisura">Fisura</option>
+              <option value="Filtración">Filtración</option>
+              <option value="Desprendimiento">Desprendimiento</option>
+              <option value="Desgaste">Desgaste</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-fecha">Desde fecha</label>
+            <input type="date" id="f-fecha">
+          </div>
+          <div>
+            <label for="f-inspector">Inspector</label>
+            <select id="f-inspector"></select>
+          </div>
+          <div>
+            <label for="f-ubicacion">Ubicación</label>
+            <input type="text" id="f-ubicacion" placeholder="Ej. Los Olivos">
+          </div>
+        </section>
+
+        <!-- Barra de acciones del repositorio (HU-33, HU-35, HU-42, HU-43) -->
+        <div class="barra-estado-repo">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong id="contador-repo" style="color:var(--azul-marino); font-size:0.95rem;">0 evidencias</strong>
+            <button type="button" class="boton-secundario-sm" id="btn-limpiar-filtros">Limpiar filtros</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="boton-secundario-sm" id="btn-toggle-vista">Vista: Cuadrícula</button>
+          </div>
+        </div>
+
+        <!-- Contenedor de hallazgos (HU-33) -->
+        <div id="contenedor-repo" class="cuadricula-repo"></div>
+
+        <!-- Historial simple de informes generados (HU-41 CA03) -->
+        <section class="tarjeta-simple">
+          <h3>Historial de informes generados</h3>
+          <div id="lista-historial-informes" class="lista-items-simple"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/accionesBarra.js"></script>
+  <script src="../js/reportes.js"></script>
+</body>
+</html>

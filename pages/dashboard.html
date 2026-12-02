@@ -25,7 +25,7 @@
             <span>Dashboard</span>
           </a>
 
-          <a href="#" class="elemento-navegacion">
+          <a href="proyectos.html" class="elemento-navegacion">
             <img src="../assets/icons/proyectos.png" alt="Proyectos" class="icono-navegacion">
             <span>Proyectos</span>
           </a>
@@ -35,7 +35,7 @@
             <span>Mapa</span>
           </a>
 
-          <a href="inspeccion.html" class="elemento-navegacion">
+          <a href="reportes.html" class="elemento-navegacion">
             <img src="../assets/icons/reportes.png" alt="Reportes" class="icono-navegacion">
             <span>Reportes</span>
           </a>
@@ -44,7 +44,7 @@
 
       <div class="usuario-barra-lateral" id="boton-cerrar-sesion" title="Cerrar sesión">
         <div class="circulo-avatar">
-          <img src="../assets/icons/avatar.png" alt="Angelo" class="imagen-avatar">
+          <img src="../assets/icons/avatar.png" alt="Usuario" class="imagen-avatar">
         </div>
         <div class="datos-usuario">
           <strong>Angelo</strong>
@@ -59,7 +59,7 @@
         <div class="izquierda-barra-superior">
           <button class="boton-menu-movil" id="boton-menu-movil" aria-label="Abrir menú">☰</button>
           <div class="titulos-barra-superior">
-            <span>Vista General</span>
+            <span id="etiqueta-rol-vista">Vista General</span>
             <h2>Resumen General</h2>
           </div>
         </div>
@@ -73,9 +73,28 @@
       </header>
 
       <main class="contenido-panel">
-        <div class="cuadricula-panel">
-          
-          <!-- Tarjeta 1(Total de inspecciones) -->
+        <!-- Filtros del tablero -->
+        <div class="barra-filtro-panel">
+          <label class="etiqueta-filtro" for="filtro-proyecto-panel">Proyecto:</label>
+          <select id="filtro-proyecto-panel" class="selector-filtro-panel"></select>
+
+          <label class="etiqueta-filtro" for="filtro-periodo-panel">Periodo:</label>
+          <select id="filtro-periodo-panel" class="selector-filtro-panel">
+            <option value="todos">Últimos 3 meses (Ene - Mar)</option>
+            <option value="2026-03">Marzo 2026</option>
+            <option value="2026-02">Febrero 2026</option>
+            <option value="2026-01">Enero 2026</option>
+            <option value="2026-04">Abril 2026 (sin datos)</option>
+          </select>
+        </div>
+
+        <!-- Aviso si no hay datos en el periodo -->
+        <div id="aviso-sin-datos-panel" class="tarjeta-panel oculto" style="min-height:110px; align-items:center; justify-content:center; margin-bottom:22px;">
+          <p class="estado-vacio-texto">Sin datos para el periodo seleccionado. Prueba con otro mes o proyecto.</p>
+        </div>
+
+        <div class="cuadricula-panel" id="cuadricula-principal">
+          <!-- Tarjeta 1 (Total de inspecciones) -->
           <article class="tarjeta-panel">
             <div class="cabecera-tarjeta">
               <div class="insignia-icono insignia-azul">
@@ -83,13 +102,13 @@
               </div>
               <h3>Total de<br>inspecciones</h3>
             </div>
-            <div class="cifra-grande">150</div>
+            <div class="cifra-grande" id="total-inspecciones">0</div>
             <div class="barra-estadistica">
-              <div class="relleno-barra relleno-negro" style="width: 76%;"></div>
+              <div class="relleno-barra relleno-negro" id="barra-total" style="width: 76%;"></div>
             </div>
           </article>
 
-          <!-- Tarjeta 2 (Estructuras en peligro)-->
+          <!-- Tarjeta 2 (Estructuras en peligro) -->
           <article class="tarjeta-panel">
             <div class="cabecera-tarjeta">
               <div class="insignia-icono insignia-roja">
@@ -97,9 +116,9 @@
               </div>
               <h3>Estructuras en<br>peligro</h3>
             </div>
-            <div class="cifra-grande">12</div>
+            <div class="cifra-grande" id="total-peligro">0</div>
             <div class="barra-estadistica">
-              <div class="relleno-barra relleno-rojo" style="width: 25%;"></div>
+              <div class="relleno-barra relleno-rojo" id="barra-peligro" style="width: 25%;"></div>
             </div>
           </article>
 
@@ -111,39 +130,12 @@
               </div>
               <h3>Vista previa del<br>comportamiento</h3>
             </div>
-            <span class="nota-tarjeta">(3 meses)</span>
+            <span class="nota-tarjeta" id="resumen-semaforo-texto">(3 meses)</span>
 
-            <div class="contenedor-grafico">
-              <div class="grupo-grafico">
-                <div class="barras">
-                  <span class="barra barra-verde" style="height: 55px;"></span>
-                  <span class="barra barra-amarilla" style="height: 30px;"></span>
-                  <span class="barra barra-roja" style="height: 18px;"></span>
-                </div>
-                <span class="etiqueta-mes">enero</span>
-              </div>
-
-              <div class="grupo-grafico">
-                <div class="barras">
-                  <span class="barra barra-verde" style="height: 55px;"></span>
-                  <span class="barra barra-amarilla" style="height: 35px;"></span>
-                  <span class="barra barra-roja" style="height: 62px;"></span>
-                </div>
-                <span class="etiqueta-mes">febrero</span>
-              </div>
-
-              <div class="grupo-grafico">
-                <div class="barras">
-                  <span class="barra barra-verde" style="height: 58px;"></span>
-                  <span class="barra barra-amarilla" style="height: 34px;"></span>
-                  <span class="barra barra-roja" style="height: 45px;"></span>
-                </div>
-                <span class="etiqueta-mes">marzo</span>
-              </div>
-            </div>
+            <div class="contenedor-grafico" id="grafico-meses"></div>
           </article>
 
-          <!-- Tarjeta 4 (Ultimas alertas) -->
+          <!-- Tarjeta 4 (Últimas alertas) -->
           <article class="tarjeta-panel">
             <div class="cabecera-tarjeta">
               <div class="insignia-icono insignia-alerta">
@@ -152,27 +144,14 @@
               <h3>Ultimas alertas</h3>
             </div>
 
-            <ul class="lista-alertas">
-              <li class="elemento-alerta alerta-clicable" id="alerta-critica">
-                <span class="vineta vineta-roja"></span>
-                <span>Fisura critica detectada en la torre norte</span>
-              </li>
-              <li class="elemento-alerta">
-                <span class="vineta vineta-naranja"></span>
-                <span>Fisura leve en el puente este</span>
-              </li>
-              <li class="elemento-alerta">
-                <span class="vineta vineta-verde"></span>
-                <span>Inspeccion completada en el edificio</span>
-              </li>
-            </ul>
+            <ul class="lista-alertas" id="lista-alertas-panel"></ul>
           </article>
-
         </div>
       </main>
     </div>
   </div>
-    <!-- Enlace hacia la lógica JS -->
+
+  <script src="../js/accionesBarra.js"></script>
   <script src="../js/dashboard.js"></script>
 </body>
 </html>

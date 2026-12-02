@@ -212,9 +212,17 @@ y tambien definimos la clase solo-movil para poder mostrar mejor el inicio de se
         <p id="texto-validacion-enviada">
           Hemos enviado un enlace de activación con vigencia limitada a tu correo institucional.
         </p>
-        <button type="button" id="boton-reenviar-validacion" class="boton-secundario">
-          Reenviar correo de validación
-        </button>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="boton-simular-activacion" class="boton-primario">
+            Simular activación de cuenta
+          </button>
+          <button type="button" id="boton-simular-expirado" class="boton-secundario">
+            Simular enlace expirado
+          </button>
+          <button type="button" id="boton-reenviar-validacion" class="boton-secundario">
+            Reenviar correo de validación
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -246,6 +254,19 @@ y tambien definimos la clase solo-movil para poder mostrar mejor el inicio de se
         </div>
 
         <button type="submit" class="boton-primario boton-bloque">Enviar enlace</button>
+      </form>
+
+      <!-- crear contraseña -->
+      <form id="formulario-nueva-clave" class="oculto" style="margin-top:14px;" novalidate>
+        <div class="grupo-formulario">
+          <label for="rec-nueva-clave">Nueva contraseña (simulación de enlace recibido)</label>
+          <div class="contenedor-campo">
+            <img src="../assets/icons/candado.png" alt="Nueva contraseña" class="icono-campo">
+            <input type="password" id="rec-nueva-clave" placeholder="Mín. 8 caracteres, 1 mayúscula y 1 número" required>
+          </div>
+          <small class="ayuda-campo">No puede ser idéntica a tu contraseña anterior.</small>
+        </div>
+        <button type="submit" class="boton-primario boton-bloque">Guardar nueva contraseña</button>
       </form>
     </div>
   </div>

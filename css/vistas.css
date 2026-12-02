@@ -1,0 +1,304 @@
+/* Estilos simples y ligeros para Proyectos y Reportes */
+.contenido-pagina {
+  padding: 26px 38px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.barra-acciones-vista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tarjeta-simple {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-gris);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.tarjeta-simple h3 {
+  color: var(--azul-marino);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Proyectos (HU-07, HU-08, HU-09) */
+.cuadricula-proyectos {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.lista-proyectos-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tarjeta-proyecto-item {
+  background-color: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.tarjeta-proyecto-item:hover,
+.tarjeta-proyecto-item.seleccionado {
+  border-color: var(--naranja);
+  background-color: #FFFBF7;
+}
+
+.tarjeta-proyecto-item strong {
+  display: block;
+  color: var(--azul-marino);
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+
+.tarjeta-proyecto-item small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 0.78rem;
+}
+
+.fila-meta-proyecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.panel-detalle-proyecto {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cabecera-subpanel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lista-items-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila-item-simple {
+  background-color: #FFFFFF;
+  border: 1px solid #D5DCE6;
+  border-radius: 9px;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fila-item-simple strong {
+  color: var(--azul-marino);
+  font-size: 0.92rem;
+}
+
+.fila-item-simple small {
+  display: block;
+  color: var(--texto-2);
+  font-size: 0.78rem;
+}
+
+.buscador-inline {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.buscador-inline input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #999;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+/* Reportes / Repositorio (HU-33, HU-35, HU-42, HU-43) */
+.panel-filtro-bar {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-gris);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  align-items: end;
+}
+
+.panel-filtro-bar label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--azul-marino);
+  margin-bottom: 4px;
+}
+
+.panel-filtro-bar input,
+.panel-filtro-bar select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #999;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  background-color: #FFFFFF;
+}
+
+.barra-estado-repo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cuadricula-repo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.cuadricula-repo.vista-lista {
+  grid-template-columns: 1fr;
+}
+
+.tarjeta-hallazgo {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-gris);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cuadricula-repo.vista-lista .tarjeta-hallazgo {
+  flex-direction: row;
+  align-items: center;
+}
+
+.tarjeta-hallazgo-img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+}
+
+.cuadricula-repo.vista-lista .tarjeta-hallazgo-img {
+  width: 160px;
+  height: 120px;
+  flex-shrink: 0;
+}
+
+.tarjeta-hallazgo-cuerpo {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.fila-chips-hallazgo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tarjeta-hallazgo-cuerpo h4 {
+  color: var(--azul-marino);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.tarjeta-hallazgo-cuerpo p {
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+.pie-tarjeta-hallazgo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Informe Ejecutivo modal (HU-43) */
+.hoja-ejecutiva {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+
+.tabla-simple {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 10px;
+}
+
+.tabla-simple th,
+.tabla-simple td {
+  border: 1px solid #CBD5E1;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.tabla-simple th {
+  background-color: #F1F5F9;
+  color: var(--azul-marino);
+}
+
+@media (max-width: 1024px) {
+  .cuadricula-proyectos {
+    grid-template-columns: 1fr;
+  }
+  .panel-filtro-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cuadricula-repo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .contenido-pagina {
+    padding: 18px 16px;
+  }
+  .cuadricula-repo {
+    grid-template-columns: 1fr;
+  }
+  .cuadricula-repo.vista-lista .tarjeta-hallazgo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cuadricula-repo.vista-lista .tarjeta-hallazgo-img {
+    width: 100%;
+    height: 145px;
+  }
+}
