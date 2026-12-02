@@ -78,8 +78,9 @@
             <h3 class="encabezado-reporte">Imagen de la inspeccion #104</h3>
             <p class="subencabezado-reporte">Edificio - Los Olivos - Departamento Familiar</p>
           </div>
-          <!-- Accesos rápidos simples: HU-30 (comunidad) y HU-37 (escala) -->
+          <!-- Accesos rápidos simples: HU-30 (comunidad), HU-37 (escala) y HU-32 (alerta central) -->
           <div class="acciones-rapidas-ficha">
+            <button type="button" class="boton-secundario-sm" id="btn-alerta-central">Alerta a la central</button>
             <button type="button" class="boton-secundario-sm" id="btn-comunidad">Mostrar a la comunidad</button>
             <button type="button" class="boton-secundario-sm" id="btn-escala">Ver escala de gravedad</button>
           </div>
@@ -327,6 +328,47 @@
             <span class="chip-sev chip-critico">Crítico (Rojo)</span>
             <p class="nota-pequena">Mas de 1.5mm se necesita atencion urgente ya que esto puede generar problemas muy graves en un lapso corto de tiempo.</p>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  HU-32: Confirmación de recepción de la alerta por la central -->
+    <div id="modal-alerta-central" class="fondo-modal-global oculto">
+      <div class="caja-modal-global">
+        <div class="cabecera-modal-global">
+          <div>
+            <span class="etiqueta-seccion">RESPALDO OPERATIVO</span>
+            <h3>Confirmación de Alerta a la Central</h3>
+          </div>
+          <button type="button" class="boton-cerrar-global" id="cerrar-alerta-central">✕</button>
+        </div>
+
+        <p class="nota-pequena" style="margin-bottom:10px;">
+          Reporte crítico <strong>#104 · Edificio - Los Olivos</strong> enviado a la central de emergencia.
+        </p>
+
+        <div class="estados-alerta-central">
+          <span class="paso-alerta activo" id="paso-enviada">1. Enviada</span>
+          <span class="paso-alerta" id="paso-recibida">2. Recibida</span>
+          <span class="paso-alerta" id="paso-atendida">3. Atendida</span>
+        </div>
+
+        <div class="aviso-alerta-central" id="aviso-alerta-central">
+          Estado actual: <strong>Enviada</strong>. Esperando confirmación de recepción de la central...
+        </div>
+
+        <div class="caja-comprobante oculto" id="caja-comprobante">
+          <span class="titulo-comprobante">Comprobante de recepción</span>
+          <p><strong>Código único:</strong> <span id="comp-codigo">—</span></p>
+          <p><strong>Fecha y hora:</strong> <span id="comp-hora">—</span></p>
+          <p><strong>Estado:</strong> <span id="comp-estado">Recibida</span></p>
+        </div>
+
+        <div class="acciones-alerta-central">
+          <button type="button" class="boton-primario-sm" id="btn-confirmar-central">Simular confirmación</button>
+          <button type="button" class="boton-secundario-sm oculto" id="btn-marcar-atendida">Marcar atendida</button>
+          <button type="button" class="boton-secundario-sm" id="btn-sin-respuesta">Simular sin respuesta</button>
+          <button type="button" class="boton-primario-sm oculto" id="btn-reenviar-alerta">Reenviar alerta</button>
         </div>
       </div>
     </div>

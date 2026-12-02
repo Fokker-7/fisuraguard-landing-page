@@ -22,18 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Botones simples de alto contraste (HU-47) y guía (HU-48)
+  // Botón simple de guía rápida (HU-48)
   const accionesTop = document.querySelector('.acciones-barra-superior');
   if (accionesTop) {
-    const btnContraste = document.createElement('button');
-    btnContraste.type = 'button';
-    btnContraste.className = 'boton-util-top';
-    btnContraste.textContent = '◐ Contraste';
-    btnContraste.addEventListener('click', () => {
-      document.body.classList.toggle('alto-contraste');
-      btnContraste.classList.toggle('activo');
-    });
-
     const btnGuia = document.createElement('button');
     btnGuia.type = 'button';
     btnGuia.className = 'boton-util-top';
@@ -43,7 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     accionesTop.prepend(btnGuia);
-    accionesTop.prepend(btnContraste);
   }
 
   // cuando se sube una inpeccion desde el boton de nueva inspeccion se suma 1 a  las inspecciones

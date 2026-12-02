@@ -119,6 +119,29 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.body.appendChild(contenedor);
 
+  // --- ALTO CONTRASTE (HU-47) ---
+  const accionesTop = document.querySelector('.acciones-barra-superior');
+  if (accionesTop) {
+    const btnContraste = document.createElement('button');
+    btnContraste.type = 'button';
+    btnContraste.className = 'boton-util-top';
+    btnContraste.id = 'btn-alto-contraste';
+    btnContraste.textContent = '◐ Contraste';
+
+    if (sessionStorage.getItem('altoContraste') === '1') {
+      document.body.classList.add('alto-contraste');
+      btnContraste.classList.add('activo');
+    }
+
+    btnContraste.addEventListener('click', () => {
+      const activo = document.body.classList.toggle('alto-contraste');
+      btnContraste.classList.toggle('activo', activo);
+      sessionStorage.setItem('altoContraste', activo ? '1' : '0');
+    });
+
+    accionesTop.prepend(btnContraste);
+  }
+
   // --- CAMPANITA ---
   const btnCampana = document.getElementById('boton-campana');
   const modalCampana = document.getElementById('modal-campana-comun');

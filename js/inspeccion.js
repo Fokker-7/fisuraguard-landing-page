@@ -132,6 +132,134 @@ document.addEventListener('DOMContentLoaded', () => {
     alert('Orden de trabajo #OT-104 emitida correctamente. Estado cambiado a "En reparación".');
   });
 
+  // HU-32: Confirmación de recepción de la alerta por la central
+  const modalAlertaCentral = document.getElementById('modal-alerta-central');
+  const pasoEnviada = document.getElementById('paso-enviada');
+  const pasoRecibida = document.getElementById('paso-recibida');
+  const pasoAtendida = document.getElementById('paso-atendida');
+  const avisoAlerta = document.getElementById('aviso-alerta-central');
+  const cajaComprobante = document.getElementById('caja-comprobante');
+  const compCodigo = document.getElementById('comp-codigo');
+  const compHora = document.getElementById('comp-hora');
+  const compEstado = document.getElementById('comp-estado');
+  const btnConfirmarCentral = document.getElementById('btn-confirmar-central');
+  const btnMarcarAtendida = document.getElementById('btn-marcar-atendida');
+  const btnSinRespuesta = document.getElementById('btn-sin-respuesta');
+  const btnReenviarAlerta = document.getElementById('btn-reenviar-alerta');
+
+  let estadoAlerta = 'enviada';
+  let timerReenvio = null;
+
+  function generarMarcaTiempo() {
+    const ahora = new Date();
+    return ahora.toLocaleString('es-PE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+  }
+
+  function generarCodigoComprobante() {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `CMP-104-${num}`;
+  }
+
+  function pintarEstadoAlerta() {
+    pasoEnviada.className = 'paso-alerta';
+    pasoRecibida.className = 'paso-alerta';
+    pasoAtendida.className = 'paso-alerta';
+    avisoAlerta.classList.remove('alerta-demora');
+
+    if (estadoAlerta === 'enviada') {
+      pasoEnviada.classList.add('activo');
+      avisoAlerta.innerHTML = 'Estado actual: <strong>Enviada</strong>. Esperando confirmación de recepción de la central...';
+      cajaComprobante.classList.add('oculto');
+      btnConfirmarCentral.classList.remove('oculto');
+      btnMarcarAtendida.classList.add('oculto');
+      btnSinRespuesta.classList.remove('oculto');
+      btnReenviarAlerta.classList.add('oculto');
+    } else if (estadoAlerta === 'sin_respuesta') {
+      pasoEnviada.classList.add('activo');
+      avisoAlerta.classList.add('alerta-demora');
+      avisoAlerta.innerHTML = '<strong>Sin confirmación:</strong> La central no respondió en el tiempo definido. Puedes reenviar la alerta para asegurar el respaldo.';
+      cajaComprobante.classList.add('oculto');
+      btnConfirmarCentral.classList.add('oculto');
+      btnMarcarAtendida.classList.add('oculto');
+      btnSinRespuesta.classList.add('oculto');
+      btnReenviarAlerta.classList.remove('oculto');
+    } else if (estadoAlerta === 'recibida') {
+      pasoEnviada.classList.add('completado');
+      pasoRecibida.classList.add('completado');
+      avisoAlerta.innerHTML = 'Estado actual: <strong>Recibida</strong>. La central confirmó la alerta y generó tu comprobante.';
+      cajaComprobante.classList.remove('oculto');
+      compEstado.textContent = 'Recibida';
+      btnConfirmarCentral.classList.add('oculto');
+      btnMarcarAtendida.classList.remove('oculto');
+      btnSinRespuesta.classList.add('oculto');
+      btnReenviarAlerta.classList.add('oculto');
+    } else if (estadoAlerta === 'atendida') {
+      pasoEnviada.classList.add('completado');
+      pasoRecibida.classList.add('completado');
+      pasoAtendida.classList.add('completado');
+      avisoAlerta.innerHTML = 'Estado actual: <strong>Atendida</strong>. La central registró la atención de la emergencia.';
+      cajaComprobante.classList.remove('oculto');
+      compEstado.textContent = 'Atendida';
+      btnConfirmarCentral.classList.add('oculto');
+      btnMarcarAtendida.classList.add('oculto');
+      btnSinRespuesta.classList.add('oculto');
+      btnReenviarAlerta.classList.add('oculto');
+    }
+  }
+
+  document.getElementById('btn-alerta-central').addEventListener('click', () => {
+    pintarEstadoAlerta();
+    modalAlertaCentral.classList.remove('oculto');
+  });
+
+  document.getElementById('cerrar-alerta-central').addEventListener('click', () => {
+    modalAlertaCentral.classList.add('oculto');
+  });
+
+  modalAlertaCentral.addEventListener('click', (e) => {
+    if (e.target === modalAlertaCentral) modalAlertaCentral.classList.add('oculto');
+  });
+
+  btnConfirmarCentral.addEventListener('click', () => {
+    estadoAlerta = 'recibida';
+    compCodigo.textContent = generarCodigoComprobante();
+    compHora.textContent = generarMarcaTiempo();
+    pintarEstadoAlerta();
+  });
+
+  btnMarcarAtendida.addEventListener('click', () => {
+    estadoAlerta = 'atendida';
+    pintarEstadoAlerta();
+  });
+
+  btnSinRespuesta.addEventListener('click', () => {
+    if (timerReenvio) clearTimeout(timerReenvio);
+    estadoAlerta = 'sin_respuesta';
+    pintarEstadoAlerta();
+  });
+
+  btnReenviarAlerta.addEventListener('click', () => {
+    estadoAlerta = 'enviada';
+    pintarEstadoAlerta();
+    avisoAlerta.innerHTML = 'Reenviando alerta a la central... esperando confirmación.';
+    btnConfirmarCentral.classList.add('oculto');
+    btnSinRespuesta.classList.add('oculto');
+
+    timerReenvio = setTimeout(() => {
+      estadoAlerta = 'recibida';
+      compCodigo.textContent = generarCodigoComprobante();
+      compHora.textContent = generarMarcaTiempo();
+      pintarEstadoAlerta();
+    }, 1000);
+  });
+
   // HU-37: Modal escala de gravedad
   const modalEscala = document.getElementById('modal-escala');
   document.getElementById('btn-escala').addEventListener('click', () => {

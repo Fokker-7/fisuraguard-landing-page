@@ -689,14 +689,44 @@ body.alto-contraste {
   color: #FFFFFF !important;
 }
 
+body.alto-contraste .barra-lateral {
+  background-color: #000000 !important;
+  border-right: 2px solid #FFD600 !important;
+}
+
+body.alto-contraste .marca-barra-lateral {
+  background-color: #000000 !important;
+  border-color: #FFD600 !important;
+}
+
+body.alto-contraste .logo-marca {
+  color: #FFFFFF !important;
+}
+
 body.alto-contraste .area-principal,
 body.alto-contraste .barra-superior,
 body.alto-contraste .tarjeta-panel,
 body.alto-contraste .caja-modal-global,
 body.alto-contraste .ventana-modal,
 body.alto-contraste .tarjeta-simple,
+body.alto-contraste .tarjeta-proyecto-item,
+body.alto-contraste .fila-item-simple,
 body.alto-contraste .panel-filtro-bar,
-body.alto-contraste .bloque-inspeccion {
+body.alto-contraste .tarjeta-hallazgo,
+body.alto-contraste .bloque-inspeccion,
+body.alto-contraste .caja-simulada,
+body.alto-contraste .barra-visor-basica,
+body.alto-contraste .aviso-alerta-central,
+body.alto-contraste .caja-comprobante,
+body.alto-contraste .paso-alerta,
+body.alto-contraste .fila-escala-simple,
+body.alto-contraste .item-alerta-modal,
+body.alto-contraste .barra-filtros-mapa,
+body.alto-contraste .tarjeta-detalle-pin,
+body.alto-contraste .contenedor-mapa-interactivo,
+body.alto-contraste .hoja-pdf,
+body.alto-contraste .caja-pdf,
+body.alto-contraste .pie-modal {
   background-color: #111111 !important;
   color: #FFFFFF !important;
   border-color: #FFD600 !important;
@@ -711,20 +741,26 @@ body.alto-contraste strong,
 body.alto-contraste label,
 body.alto-contraste .valor-metadato,
 body.alto-contraste .cifra-grande,
-body.alto-contraste .titulos-barra-superior span {
+body.alto-contraste .titulos-barra-superior span,
+body.alto-contraste .puntaje-pin {
   color: #FFFFFF !important;
 }
 
 body.alto-contraste p,
 body.alto-contraste span,
+body.alto-contraste small,
 body.alto-contraste .etiqueta-metadato,
-body.alto-contraste .nota-tarjeta {
+body.alto-contraste .nota-tarjeta,
+body.alto-contraste .texto-ayuda-mapa,
+body.alto-contraste .sub-pin,
+body.alto-contraste .desc-pin {
   color: #F1F5F9 !important;
 }
 
 body.alto-contraste .boton-primario,
 body.alto-contraste .boton-primario-sm,
-body.alto-contraste .boton-descargar-pdf {
+body.alto-contraste .boton-descargar-pdf,
+body.alto-contraste .btn-ver-pin {
   background-color: #FFD600 !important;
   color: #000000 !important;
   font-size: 1rem !important;
@@ -732,11 +768,33 @@ body.alto-contraste .boton-descargar-pdf {
   border: 2px solid #FFFFFF !important;
 }
 
+body.alto-contraste .boton-descargar-pdf strong,
+body.alto-contraste .boton-descargar-pdf span,
+body.alto-contraste .boton-primario *,
+body.alto-contraste .boton-primario-sm *,
+body.alto-contraste .chip-mapa.activo * {
+  color: #000000 !important;
+}
+
 body.alto-contraste .boton-secundario-sm,
-body.alto-contraste .boton-util-top {
+body.alto-contraste .boton-util-top,
+body.alto-contraste .chip-mapa {
   background-color: #000000 !important;
   color: #FFD600 !important;
   border: 2px solid #FFD600 !important;
+}
+
+body.alto-contraste .chip-mapa.activo,
+body.alto-contraste .boton-util-top.activo {
+  background-color: #FFD600 !important;
+  color: #000000 !important;
+}
+
+body.alto-contraste .chip-sev,
+body.alto-contraste .etiqueta-riesgo {
+  background-color: #000000 !important;
+  color: #FFD600 !important;
+  border: 1.5px solid #FFD600 !important;
 }
 
 body.alto-contraste input,
