@@ -6,8 +6,8 @@
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   const alertas = [
-    { id: 104, proyecto: 'Torre Norte', estructura: 'Torre Norte - Bloque A', titulo: 'Fisura crítica detectada en la torre norte', ubicacion: 'Los Olivos', revisado: false },
-    { id: 101, proyecto: 'Puente Este', estructura: 'Muro Contención Norte', titulo: 'Fisura crítica en muro de contención', ubicacion: 'SJL', revisado: false }
+    { id: 104, proyecto: 'Plaza Norte', estructura: 'Plaza Norte - Bloque A', titulo: 'Fisura crítica detectada en Plaza Norte', ubicacion: 'Los Olivos', revisado: false },
+    { id: 101, proyecto: 'Mall del Sur', estructura: 'Mall del Sur - Acceso Principal', titulo: 'Fisura crítica en muro de Mall del Sur', ubicacion: 'San Juan de Miraflores', revisado: false }
   ];
 
   // Inyectar los 2 modales (campanita y subir inspección) una sola vez
@@ -40,9 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="campo-modal">
             <label for="subir-proyecto-comun">Proyecto</label>
             <select id="subir-proyecto-comun">
-              <option value="Torre Norte">Torre Norte</option>
-              <option value="Puente Este">Puente Este</option>
-              <option value="Vía Sur">Vía Sur</option>
+              <option value="Plaza Norte">Plaza Norte</option>
+              <option value="Mall del Sur">Mall del Sur</option>
             </select>
           </div>
 

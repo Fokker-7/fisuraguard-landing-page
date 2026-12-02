@@ -114,6 +114,10 @@
             <button type="button" class="boton-secundario-sm" id="btn-limpiar-filtros">Limpiar filtros</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="boton-secundario-sm" id="btn-estado-sync">
+              <img src="../assets/icons/nube.png" alt="Sincronización" class="icono-sync-btn">
+              <span id="texto-estado-sync">Sincronización (3/5)</span>
+            </button>
             <button type="button" class="boton-secundario-sm" id="btn-toggle-vista">Vista: Cuadrícula</button>
           </div>
         </div>
@@ -127,6 +131,27 @@
           <div id="lista-historial-informes" class="lista-items-simple"></div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- Modal simple HU-27: Estado de sincronización de evidencias -->
+  <div id="modal-sync-evidencias" class="fondo-modal-global oculto">
+    <div class="caja-modal-global caja-modal-ancha">
+      <div class="cabecera-modal-global">
+        <div>
+          <span class="etiqueta-seccion">SINCRONIZACIÓN EN LA NUBE</span>
+          <h3>Estado de sincronización de evidencias</h3>
+        </div>
+        <button type="button" class="boton-cerrar-global" id="cerrar-modal-sync">✕</button>
+      </div>
+
+      <div id="resumen-sync-evidencias" class="alerta-inline exito">3 de 5 evidencias sincronizadas.</div>
+      <div id="lista-sync-evidencias" class="lista-modal-items"></div>
+
+      <div class="acciones-modal-global">
+        <span class="nota-pequena">Verifica que todas las evidencias lleguen a la nube antes de la revisión.</span>
+        <button type="button" class="boton-primario-sm" id="btn-sync-pendientes">Sincronizar pendientes</button>
+      </div>
     </div>
   </div>
 

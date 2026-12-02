@@ -176,6 +176,12 @@
   gap: 10px;
 }
 
+.icono-sync-btn {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
 .cuadricula-repo {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -12,6 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'INF-001', tipo: 'Informe Técnico PDF (#104)', fecha: '2026-03-22', autor: 'Angelo' }
   ];
 
+  // HU-27: Estado de sincronización por evidencia (solo en memoria, se reinicia al recargar)
+  const estadosSync = [
+    { id: 104, nombre: '#104 · Edificio - Los Olivos', estado: 'sincronizada', motivo: '' },
+    { id: 103, nombre: '#103 · Puente Primavera', estado: 'error', motivo: 'Conexión interrumpida al subir la imagen.' },
+    { id: 102, nombre: '#102 · Pista Nueva - Tramo B', estado: 'pendiente', motivo: 'En espera de sincronización manual o red estable.' },
+    { id: 101, nombre: '#101 · Puente Santa Anita', estado: 'sincronizada', motivo: '' },
+    { id: 100, nombre: '#100 · Vía Expresa Sur', estado: 'sincronizada', motivo: '' }
+  ];
+
   // Menú móvil
   const barraLateral = document.getElementById('barra-lateral');
   const botonMenuMovil = document.getElementById('boton-menu-movil');
@@ -155,5 +164,112 @@ document.addEventListener('DOMContentLoaded', () => {
   [fProyecto, fSeveridad, fTipo, fFecha, fInspector].forEach((el) => el.addEventListener('change', renderizar));
   fUbicacion.addEventListener('input', renderizar);
 
+  // HU-27: Lógica del modal de estado de sincronización
+  const modalSync = document.getElementById('modal-sync-evidencias');
+  const btnEstadoSync = document.getElementById('btn-estado-sync');
+  const textoEstadoSync = document.getElementById('texto-estado-sync');
+  const resumenSync = document.getElementById('resumen-sync-evidencias');
+  const listaSync = document.getElementById('lista-sync-evidencias');
+  const btnSyncPendientes = document.getElementById('btn-sync-pendientes');
+
+  function pintarSync(notificarSiCompleto = false) {
+    const total = estadosSync.length;
+    const sincronizadas = estadosSync.filter((e) => e.estado === 'sincronizada').length;
+    const conError = estadosSync.filter((e) => e.estado === 'error').length;
+    const pendientes = estadosSync.filter((e) => e.estado === 'pendiente').length;
+
+    textoEstadoSync.textContent = `Sincronización (${sincronizadas}/${total})`;
+
+    if (sincronizadas === total) {
+      resumenSync.textContent = `✔ ${sincronizadas} de ${total} evidencias sincronizadas.`;
+      resumenSync.className = 'alerta-inline exito';
+      btnSyncPendientes.classList.add('oculto');
+      if (notificarSiCompleto) {
+        alert(`${sincronizadas} de ${total} evidencias sincronizadas correctamente.`);
+      }
+    } else if (conError > 0) {
+      resumenSync.textContent = `⚠ ${sincronizadas} de ${total} evidencias sincronizadas · ${conError} con error y ${pendientes} pendiente(s).`;
+      resumenSync.className = 'alerta-inline error';
+      btnSyncPendientes.classList.toggle('oculto', pendientes === 0);
+    } else {
+      resumenSync.textContent = `⏳ ${sincronizadas} de ${total} evidencias sincronizadas · ${pendientes} pendiente(s).`;
+      resumenSync.className = 'alerta-inline exito';
+      btnSyncPendientes.classList.toggle('oculto', pendientes === 0);
+    }
+
+    const estilos = {
+      sincronizada: { icono: '✔', texto: 'Sincronizada', clase: 'chip-leve' },
+      pendiente: { icono: '⏳', texto: 'Pendiente', clase: 'chip-neutro' },
+      subiendo: { icono: '↻', texto: 'Subiendo...', clase: 'chip-moderado' },
+      error: { icono: '⚠', texto: 'Con error', clase: 'chip-critico' }
+    };
+
+    listaSync.innerHTML = estadosSync
+      .map((item) => {
+        const st = estilos[item.estado];
+        return `
+          <div class="item-alerta-modal">
+            <div>
+              <span class="chip-sev ${st.clase}">${st.icono} ${st.texto}</span>
+              <strong>${item.nombre}</strong>
+              ${item.motivo ? `<p>${item.motivo}</p>` : '<p>Respaldado correctamente en la nube.</p>'}
+            </div>
+            <div class="acciones-item-modal">
+              ${item.estado === 'error' ? `<button type="button" class="boton-primario-sm" data-reintentar-sync="${item.id}">Reintentar</button>` : ''}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    listaSync.querySelectorAll('[data-reintentar-sync]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = estadosSync.find((x) => x.id === Number(btn.dataset.reintentarSync));
+        if (!item) return;
+        item.estado = 'subiendo';
+        item.motivo = 'Reintentando envío a la nube...';
+        pintarSync();
+
+        setTimeout(() => {
+          item.estado = 'sincronizada';
+          item.motivo = '';
+          pintarSync(true);
+        }, 700);
+      });
+    });
+  }
+
+  btnEstadoSync.addEventListener('click', () => {
+    pintarSync();
+    modalSync.classList.remove('oculto');
+  });
+
+  document.getElementById('cerrar-modal-sync').addEventListener('click', () => {
+    modalSync.classList.add('oculto');
+  });
+
+  modalSync.addEventListener('click', (e) => {
+    if (e.target === modalSync) modalSync.classList.add('oculto');
+  });
+
+  btnSyncPendientes.addEventListener('click', () => {
+    const pendientes = estadosSync.filter((e) => e.estado === 'pendiente');
+    if (pendientes.length === 0) return;
+    pendientes.forEach((p) => {
+      p.estado = 'subiendo';
+      p.motivo = 'Subiendo evidencia a la nube...';
+    });
+    pintarSync();
+
+    setTimeout(() => {
+      pendientes.forEach((p) => {
+        p.estado = 'sincronizada';
+        p.motivo = '';
+      });
+      pintarSync(true);
+    }, 800);
+  });
+
+  pintarSync();
   renderizar();
 });

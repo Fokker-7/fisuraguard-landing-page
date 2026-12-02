@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Datos simples de ejemplo solo para esta pantalla 
   const inspecciones = [
-    { id: 104, proyecto: 'Torre Norte', estructura: 'Torre Norte - Bloque A', titulo: 'Fisura crítica detectada en la torre norte', severidad: 'critico', fecha: '2026-03' },
-    { id: 103, proyecto: 'Puente Este', estructura: 'Puente Peatonal Este', titulo: 'Fisura moderada en el puente este', severidad: 'moderado', fecha: '2026-03' },
-    { id: 102, proyecto: 'Torre Norte', estructura: 'Sótano 1', titulo: 'Inspección completada en el edificio', severidad: 'leve', fecha: '2026-02' },
-    { id: 101, proyecto: 'Puente Este', estructura: 'Muro Contención Norte', titulo: 'Fisura crítica en muro de contención', severidad: 'critico', fecha: '2026-02' },
-    { id: 100, proyecto: 'Vía Sur', estructura: 'Tramo Km 12', titulo: 'Fisura leve en calzada sur', severidad: 'moderado', fecha: '2026-01' }
+    { id: 104, proyecto: 'Plaza Norte', estructura: 'Plaza Norte - Bloque A', titulo: 'Fisura crítica detectada en Plaza Norte', severidad: 'critico', fecha: '2026-03' },
+    { id: 103, proyecto: 'Mall del Sur', estructura: 'Mall del Sur - Acceso Principal', titulo: 'Fisura moderada en Mall del Sur', severidad: 'moderado', fecha: '2026-03' },
+    { id: 102, proyecto: 'Plaza Norte', estructura: 'Estacionamiento Sótano 1', titulo: 'Inspección completada en Estacionamiento Sótano 1', severidad: 'leve', fecha: '2026-02' },
+    { id: 101, proyecto: 'Mall del Sur', estructura: 'Mall del Sur - Acceso Principal', titulo: 'Fisura crítica en muro de Mall del Sur', severidad: 'critico', fecha: '2026-02' },
+    { id: 100, proyecto: 'Plaza Norte', estructura: 'Plaza Norte - Bloque A', titulo: 'Fisura moderada en pasillo norte', severidad: 'moderado', fecha: '2026-01' }
   ];
 
   // Menú móvil
