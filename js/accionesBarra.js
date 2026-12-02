@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fabBtn.textContent = "+";
   document.body.appendChild(fabBtn);
 
-  const rutaGrieta = "../assets/images/grieta.png";
+  const rutaGrieta = "../assets/images/grieta104.png";
 
   const modalHTML = `
     <div class="sim-camara-overlay" id="modal-simulador-camara">
