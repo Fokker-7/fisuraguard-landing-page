@@ -9,46 +9,36 @@ document.addEventListener('DOMContentLoaded', () => {
   const proyectos = [
     {
       id: 'PRJ-01',
-      nombre: 'Residencial Torre Norte',
+      nombre: 'Plaza Norte',
       entidad: 'Constructora Andina SAC',
       tipo: 'Edificación',
       ubicacion: 'Los Olivos, Lima',
       estado: 'Activo',
-      fechaCreacion: '2026-01-12',
+      fechaCreacion: '26/10/26',
       inspectores: ['manuel@fisuraguard.pe'],
       estructuras: [
-        { id: 'E1', codigo: 'ED-01', nombre: 'Torre Norte - Bloque A', tipo: 'Edificación', ubicacion: 'Bloque A', archivada: false },
-        { id: 'E2', codigo: 'LS-02', nombre: 'Sótano 1', tipo: 'Losa', ubicacion: 'Nivel -1', archivada: false }
+        { id: 'E1', codigo: 'ED-01', nombre: 'Plaza Norte - Bloque A', tipo: 'Edificación', ubicacion: 'Los Olivos - Bloque A', archivada: false },
+        { id: 'E2', codigo: 'LS-02', nombre: 'Estacionamiento Sótano 1', tipo: 'Losa', ubicacion: 'Los Olivos - Nivel -1', archivada: false }
       ]
     },
     {
       id: 'PRJ-02',
-      nombre: 'Mantenimiento Puente Este',
-      entidad: 'Municipalidad de Lima',
-      tipo: 'Puente',
-      ubicacion: 'San Juan de Lurigancho',
+      nombre: 'Mall del Sur',
+      entidad: 'Constructora Andina SAC',
+      tipo: 'Edificación',
+      ubicacion: 'San Juan de Miraflores, Lima',
       estado: 'Activo',
-      fechaCreacion: '2026-02-05',
+      fechaCreacion: '26/10/26',
       inspectores: ['jorge@fisuraguard.pe'],
       estructuras: [
-        { id: 'E3', codigo: 'PT-04', nombre: 'Puente Peatonal Este', tipo: 'Puente', ubicacion: 'Acceso Este', archivada: false }
+        { id: 'E3', codigo: 'ED-03', nombre: 'Mall del Sur - Acceso Principal', tipo: 'Edificación', ubicacion: 'San Juan de Miraflores', archivada: false }
       ]
     }
   ];
 
-  // Barra lateral común
+  // Menú móvil
   const barraLateral = document.getElementById('barra-lateral');
   const botonMenuMovil = document.getElementById('boton-menu-movil');
-  const botonCerrarSesion = document.getElementById('boton-cerrar-sesion');
-  const usuario = JSON.parse(sessionStorage.getItem('usuarioActivo') || 'null') || { nombres: 'Angelo', rol: 'supervisor' };
-
-  if (botonCerrarSesion) {
-    botonCerrarSesion.querySelector('strong').textContent = usuario.nombres;
-    botonCerrarSesion.addEventListener('click', () => {
-      sessionStorage.removeItem('usuarioActivo');
-      window.location.href = 'inicioSesion.html';
-    });
-  }
   if (botonMenuMovil && barraLateral) {
     botonMenuMovil.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -81,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <small>${p.ubicacion}</small>
           <div class="fila-meta-proyecto">
             <span class="chip-sev chip-leve">${p.estado}</span>
-            <small>${p.fechaCreacion}</small>
+            <small>creado el ${p.fechaCreacion}</small>
           </div>
         </div>
       `

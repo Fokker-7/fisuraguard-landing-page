@@ -8,21 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 100, proyecto: 'Vía Sur', estructura: 'Tramo Km 12', titulo: 'Fisura leve en calzada sur', severidad: 'moderado', fecha: '2026-01' }
   ];
 
-  // Usuario en barra lateral + menú móvil + cerrar sesión
+  // Menú móvil
   const barraLateral = document.getElementById('barra-lateral');
   const botonMenuMovil = document.getElementById('boton-menu-movil');
-  const botonCerrarSesion = document.getElementById('boton-cerrar-sesion');
-  const usuario = JSON.parse(sessionStorage.getItem('usuarioActivo') || 'null') || { nombres: 'Angelo', rol: 'supervisor' };
-
-  if (botonCerrarSesion) {
-    botonCerrarSesion.querySelector('strong').textContent = usuario.nombres;
-    botonCerrarSesion.querySelector('span').textContent =
-      usuario.rol === 'supervisor' ? 'Ing. supervisor' : usuario.rol === 'inspector' ? 'Ing. inspector' : 'Brigadista';
-    botonCerrarSesion.addEventListener('click', () => {
-      sessionStorage.removeItem('usuarioActivo');
-      window.location.href = 'inicioSesion.html';
-    });
-  }
 
   if (botonMenuMovil && barraLateral) {
     botonMenuMovil.addEventListener('click', (e) => {
