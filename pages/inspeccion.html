@@ -72,29 +72,75 @@
       </header>
 
       <main class="contenedor-reporte">
-        <span class="etiqueta-seccion">Informe de inspeccion</span>
-        <h3 class="encabezado-reporte">Imagen de la inspeccion #104</h3>
-        <p class="subencabezado-reporte">Edificio - Los Olivos - Departamento Familiar</p>
+        <div class="fila-cabecera-simple">
+          <div>
+            <span class="etiqueta-seccion">Informe de inspeccion</span>
+            <h3 class="encabezado-reporte">Imagen de la inspeccion #104</h3>
+            <p class="subencabezado-reporte">Edificio - Los Olivos - Departamento Familiar</p>
+          </div>
+          <!-- Accesos rápidos simples: HU-30 (comunidad) y HU-37 (escala) -->
+          <div class="acciones-rapidas-ficha">
+            <button type="button" class="boton-secundario-sm" id="btn-comunidad">Mostrar a la comunidad</button>
+            <button type="button" class="boton-secundario-sm" id="btn-escala">Ver escala de gravedad</button>
+          </div>
+        </div>
 
         <div class="cuadricula-detalles-reporte">
-          <!-- fotografia de la fisura -->
-          <div class="caja-foto-fisura">
-            <img src="../assets/images/grieta.png" alt="Evidencia fotográfica de fisura #104" class="foto-fisura">
+          <!-- Fotografía de la fisura + máscara/calor (HU-16) y zoom/comparador (HU-20) -->
+          <div>
+            <div class="caja-foto-fisura caja-visor-simple">
+              <img src="../assets/images/grieta.png" alt="Evidencia fotográfica de fisura #104" class="foto-fisura" id="foto-fisura">
+              <div class="capa-calor-simple" id="capa-calor">
+                <svg viewBox="0 0 750 563" class="svg-calor-simple" id="svg-calor" preserveAspectRatio="xMidYMid slice">
+                  <!-- Mapa de calor siguiendo la trayectoria real de la grieta -->
+                  <path d="M98 560 L120 548 L178 538 L212 480 L244 456 L255 422 L298 395 L314 364 L348 352 L354 316 L392 306 L462 300 L534 278 L566 264 L596 222 L626 178 L664 164 L728 142" fill="none" stroke="rgba(255, 40, 0, 0.28)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M98 560 L120 548 L178 538 L212 480 L244 456 L255 422 L298 395 L314 364 L348 352 L354 316 L392 306 L462 300 L534 278 L566 264 L596 222 L626 178 L664 164 L728 142" fill="none" stroke="rgba(255, 145, 0, 0.45)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Contorno principal de la grieta -->
+                  <path d="M98 560 L120 548 L178 538 L212 480 L244 456 L255 422 L298 395 L314 364 L348 352 L354 316 L392 306 L462 300 L534 278 L566 264 L596 222 L626 178 L664 164 L728 142" fill="none" stroke="#FF1E00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Ramificación superior -->
+                  <path d="M354 316 L316 296 L328 266 L368 250 L416 244 L444 224 L472 220 L478 186 L546 192" fill="none" stroke="rgba(255, 180, 0, 0.35)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M354 316 L316 296 L328 266 L368 250 L416 244 L444 224 L472 220 L478 186 L546 192" fill="none" stroke="#FFD600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Barra básica de visor (HU-16 + HU-20) -->
+            <div class="barra-visor-basica">
+              <label class="control-inline">
+                <input type="checkbox" id="chk-mascara" checked> Mapa de calor
+              </label>
+              <label class="control-inline">
+                Opacidad <input type="range" id="rng-opacidad" min="0" max="100" value="80">
+              </label>
+              <label class="control-inline">
+                Comparar <input type="range" id="rng-comparar" min="0" max="100" value="100">
+              </label>
+              <div class="control-zoom-basico">
+                <button type="button" class="boton-secundario-sm" id="btn-z-menos">−</button>
+                <span id="txt-zoom">100%</span>
+                <button type="button" class="boton-secundario-sm" id="btn-z-mas">+</button>
+              </div>
+            </div>
           </div>
 
-          <!-- panel de clasificacion-->
+          <!-- Panel de clasificación original + etiqueta estructural (HU-38) -->
           <div class="panel-info-fisura">
             <div class="fila-superior-info">
               <div>
                 <span class="texto-pequeno-gris">Clasificacion de daño</span>
                 <h4 class="titulo-dano">Fisura Critica en una casa</h4>
               </div>
-              <span class="insignia-critica">Riesgo Critico</span>
+              <span class="insignia-critica" id="etiqueta-riesgo">Riesgo Crítico</span>
+            </div>
+
+            <div class="chips-ficha-simple">
+              <span class="chip-sev chip-critico" id="chip-afectacion">Posible daño estructural</span>
+              <span class="chip-sev chip-neutro" id="chip-validacion">Detectado por IA</span>
             </div>
 
             <div class="fila-puntaje">
               <span class="etiqueta-puntaje">Clasificacion de daño</span>
-              <span class="numero-puntaje">92/100</span>
+              <span class="numero-puntaje" id="texto-puntaje">92/100</span>
             </div>
 
             <div class="barra-tricolor">
@@ -107,7 +153,7 @@
               <div class="elemento-metadato">
                 <img src="../assets/icons/fecha.png" alt="Fecha" class="icono-metadato">
                 <div>
-                  <span class="etiqueta-metadato">Fecha de inspeccion</span>
+                  <span class="etiqueta-metadato">Fecha de inspeccion (solo lectura)</span>
                   <strong class="valor-metadato">10/10/26</strong>
                 </div>
               </div>
@@ -139,7 +185,54 @@
           </div>
         </div>
 
-        <!-- descargar inforrme-->
+        <!-- cajas básicas simuladas: HU-21/38 (ajuste), HU-44 (recomendación), HU-45 (estado/OT) -->
+        <div class="fila-cajas-simuladas">
+          <div class="caja-simulada">
+            <h4>Ajustar diagnóstico</h4>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <button type="button" class="boton-secundario-sm" id="btn-confirmar-ia">Confirmar</button>
+              <button type="button" class="boton-peligro-suave" id="btn-descartar-ia" style="padding:6px 10px; font-size:0.78rem;">Descartar</button>
+            </div>
+            <div class="fila-inputs-sim">
+              <select id="sel-severidad">
+                <option value="critico">Crítico</option>
+                <option value="moderado">Moderado</option>
+                <option value="leve">Leve</option>
+              </select>
+              <select id="sel-afectacion">
+                <option value="Posible daño estructural">Posible daño estructural</option>
+                <option value="Superficial">Superficial</option>
+              </select>
+            </div>
+            <input type="text" id="inp-motivo" placeholder="Justificación del cambio..." class="input-sim">
+            <button type="button" class="boton-primario-sm" id="btn-aplicar-ajuste">Guardar ajuste</button>
+          </div>
+
+          <div class="caja-simulada">
+            <h4>Recomendación sugerida</h4>
+            <textarea id="txt-recomendacion" rows="3" class="input-sim">Intervención inmediata y restricción de acceso en la zona afectada.</textarea>
+            <button type="button" class="boton-primario-sm" id="btn-guardar-rec">Guardar recomendación</button>
+          </div>
+
+          <div class="caja-simulada">
+            <h4>Seguimiento y orden</h4>
+            <select id="sel-estado" class="input-sim">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En reparación">En reparación</option>
+              <option value="Resuelto">Resuelto</option>
+            </select>
+            <label class="nota-pequena" style="margin-bottom:6px;">
+              Foto posterior (para Resuelto):
+              <input type="file" id="inp-foto-post" accept="image/*" style="margin-top:4px; width:100%; font-size:0.76rem;">
+            </label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="boton-primario-sm" id="btn-cambiar-estado">Actualizar</button>
+              <button type="button" class="boton-secundario-sm" id="btn-orden-trabajo">Emitir orden</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Descargar informe  -->
         <div class="fila-descarga">
           <button type="button" class="boton-descargar-pdf" id="boton-abrir-modal">
             <img src="../assets/icons/descarga.png" alt="Descargar PDF" class="icono-descarga">
@@ -152,7 +245,7 @@
       </main>
     </div>
 
-    <!-- vista previa del informe  -->
+    <!-- Vista previa del informe (tu modal original + recomendación y referencia de escala) -->
     <div id="modal-vista-previa" class="fondo-modal oculto">
       <div class="ventana-modal">
         <div class="cabecera-modal">
@@ -172,18 +265,18 @@
 
             <hr class="divisor-pdf">
 
-            <span class="etiqueta-diagnostico-pdf">Diagnostico Estructural</span>
+            <span class="etiqueta-diagnostico-pdf" id="pdf-afectacion">Diagnostico Estructural</span>
             <h4 class="titulo-pdf">Fisura Critica en un departamento</h4>
             <p class="subtitulo-pdf">Edificio - Los Olivos - Casa Familiar</p>
 
             <div class="cajas-pdf">
               <div class="caja-pdf">
                 <span>Nivel de hallazgo</span>
-                <strong class="texto-rojo">CRITICO</strong>
+                <strong class="texto-rojo" id="pdf-nivel">CRITICO</strong>
               </div>
               <div class="caja-pdf">
                 <span>Indice</span>
-                <strong class="texto-rojo">92/100</strong>
+                <strong class="texto-rojo" id="pdf-indice">92/100</strong>
               </div>
               <div class="caja-pdf">
                 <span>Fecha del reporte</span>
@@ -192,10 +285,13 @@
             </div>
 
             <div class="resumen-pdf">
-              <span class="titulo-resumen">Resumen del reporte</span>
+              <span class="titulo-resumen">Resumen y recomendación</span>
               <p>
-                Se identifica una fisura diagonal con apertura máxima de 2.8 mm y propagación activa. 
-                El patrón observado sugiere esfuerzo cortante en el elemento estructural.
+                Se identifica una fisura diagonal con apertura máxima de 2.8 mm y propagación activa.
+                <strong id="pdf-recomendacion">Intervención inmediata y restricción de acceso en la zona afectada.</strong>
+              </p>
+              <p style="margin-top:8px; color:#555; font-size:0.7rem;">
+                Escala: Leve (&lt;0.5 mm) · Moderado (0.5–1.5 mm) · Crítico (&gt;1.5 mm) | Trazabilidad: Ing. Jorge · 10/10/26 9:30 pm
               </p>
             </div>
           </div>
@@ -208,8 +304,45 @@
       </div>
     </div>
 
+    <!-- Modal simple HU-37: Escala de gravedad -->
+    <div id="modal-escala" class="fondo-modal-global oculto">
+      <div class="caja-modal-global">
+        <div class="cabecera-modal-global">
+          <div>
+            <span class="etiqueta-seccion">REFERENCIA</span>
+            <h3>Escala de Gravedad</h3>
+          </div>
+          <button type="button" class="boton-cerrar-global" id="cerrar-escala">✕</button>
+        </div>
+        <div class="lista-modal-items">
+          <div class="fila-escala-simple" id="esc-leve">
+            <span class="chip-sev chip-leve">Leve (Verde)</span>
+            <p class="nota-pequena">Menor a 0.5 mm. Solo se monitorea ya que no se considera una emergencia grave</p>
+          </div>
+          <div class="fila-escala-simple" id="esc-moderado">
+            <span class="chip-sev chip-moderado">Moderado (Amarillo)</span>
+            <p class="nota-pequena">Entre 0.5  y 1.5mm. Se requiere una atencion programada ya que esto podria generar problemas en un futuro </p>
+          </div>
+          <div class="fila-escala-simple" id="esc-critico">
+            <span class="chip-sev chip-critico">Crítico (Rojo)</span>
+            <p class="nota-pequena">Mas de 1.5mm se necesita atencion urgente ya que esto puede generar problemas muy graves en un lapso corto de tiempo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla simple HU-30: Presentación a la comunidad -->
+    <div id="modal-comunidad" class="pantalla-comunidad oculto">
+      <div class="contenido-comunidad">
+        <button type="button" class="boton-secundario-sm" id="cerrar-comunidad">← Volver</button>
+        <img src="../assets/images/semaforo.png" alt="Semáforo de riesgo" class="img-semaforo-comunidad">
+        <h2 id="msg-comunidad">Peligro alto: se recomienda evacuar</h2>
+        <img src="../assets/images/grieta.png" alt="Foto de la zona" class="img-comunidad">
+      </div>
+    </div>
+
   </div>
-    <!-- Enlace hacia la lógica JS -->
+
   <script src="../js/accionesBarra.js"></script>
   <script src="../js/inspeccion.js"></script>
 </body>
