@@ -132,6 +132,49 @@ document.addEventListener('DOMContentLoaded', () => {
     alert('Orden de trabajo #OT-104 emitida correctamente. Estado cambiado a "En reparación".');
   });
 
+  // HU-17: Medición automática de dimensiones de la fisura y calibración por referencia
+  const medLongitud = document.getElementById('med-longitud');
+  const medAncho = document.getElementById('med-ancho');
+  const medMargen = document.getElementById('med-margen');
+  const estadoEscala = document.getElementById('estado-escala');
+  const boxRefEscala = document.getElementById('box-ref-escala');
+  const selTipoRef = document.getElementById('sel-tipo-ref');
+  const inpValorRef = document.getElementById('inp-valor-ref');
+  const pdfMedidas = document.getElementById('pdf-medidas');
+
+  document.getElementById('btn-simular-sin-escala').addEventListener('click', () => {
+    medLongitud.textContent = '425 px (rel.)';
+    medAncho.textContent = '18 px (rel.)';
+    medMargen.textContent = 'Sin escala';
+    estadoEscala.textContent = 'Escala no detectada · Se requiere referencia para convertir a cm/mm.';
+    boxRefEscala.classList.remove('oculto');
+    inpValorRef.value = '';
+    inpValorRef.focus();
+  });
+
+  document.getElementById('btn-aplicar-escala').addEventListener('click', () => {
+    const val = parseFloat(inpValorRef.value);
+    if (!val || val <= 0) {
+      alert('Ingresa un valor numérico válido en centímetros.');
+      return;
+    }
+
+    const tipo = selTipoRef.value;
+    // Cálculo proporcional simulado según referencia ingresada
+    const factor = tipo === 'distancia' ? val / 50 : val / 10;
+    const longitudCm = Math.max(5, Math.min(250, 42.5 * factor)).toFixed(1);
+    const anchoMm = Math.max(0.3, Math.min(25, 2.8 * factor)).toFixed(1);
+    const margen = '±0.3 mm';
+
+    medLongitud.textContent = `${longitudCm} cm`;
+    medAncho.textContent = `${anchoMm} mm`;
+    medMargen.textContent = margen;
+    estadoEscala.textContent = `Calibrado con ${tipo === 'distancia' ? 'distancia' : 'objeto'} (${val} cm) · Guardado en ficha.`;
+    pdfMedidas.textContent = `Longitud: ${longitudCm} cm · Ancho máx.: ${anchoMm} mm · Error: ${margen}`;
+    boxRefEscala.classList.add('oculto');
+    alert(`Medidas recalculadas y guardadas en la ficha: ${longitudCm} cm de largo y ${anchoMm} mm de ancho (${margen}).`);
+  });
+
   // HU-32: Confirmación de recepción de la alerta por la central
   const modalAlertaCentral = document.getElementById('modal-alerta-central');
   const pasoEnviada = document.getElementById('paso-enviada');
@@ -289,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('cerrar-comunidad').addEventListener('click', () => modalComunidad.classList.add('oculto'));
 
-  // Modal PDF original (HU-41)
+  //  PDF  (HU-41)
   botonvistaprevia.addEventListener('click', () => {
     VistaPrevia.classList.remove('oculto');
     objetivoDesenfoque.classList.add('desenfocado');

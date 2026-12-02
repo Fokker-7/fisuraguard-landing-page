@@ -183,6 +183,43 @@
                 </div>
               </div>
             </div>
+
+            <!-- HU-17: Medición automática de dimensiones de la fisura -->
+            <div class="caja-medidas-hu17" id="caja-medidas-hu17">
+              <div class="cabecera-medidas-hu17">
+                <span class="titulo-medidas-hu17">Dimensiones estimadas (IA)</span>
+                <button type="button" class="boton-secundario-sm" id="btn-simular-sin-escala" style="padding:4px 9px; font-size:0.74rem;">Simular sin escala</button>
+              </div>
+              <div class="fila-medidas-hu17">
+                <div class="dato-medida">
+                  <span>Longitud</span>
+                  <strong id="med-longitud">42.5 cm</strong>
+                </div>
+                <div class="dato-medida">
+                  <span>Ancho máx.</span>
+                  <strong id="med-ancho">2.8 mm</strong>
+                </div>
+                <div class="dato-medida">
+                  <span>Margen de error</span>
+                  <strong id="med-margen">±0.2 mm</strong>
+                </div>
+              </div>
+              <span class="nota-pequena" id="estado-escala">Escala detectada automáticamente · Medidas guardadas en ficha.</span>
+
+              <div class="box-ref-escala oculto" id="box-ref-escala">
+                <p class="nota-pequena" style="color:#B45309; font-weight:700; margin-bottom:6px;">
+                  Sin referencia de escala: medidas mostradas en valores relativos. Ingresa una referencia para calcular:
+                </p>
+                <div class="fila-ref-escala">
+                  <select id="sel-tipo-ref">
+                    <option value="distancia">Distancia de captura (cm)</option>
+                    <option value="objeto">Objeto conocido (cm)</option>
+                  </select>
+                  <input type="number" id="inp-valor-ref" placeholder="Ej. 50" min="1" max="1000">
+                  <button type="button" class="boton-primario-sm" id="btn-aplicar-escala">Calcular</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -288,7 +325,7 @@
             <div class="resumen-pdf">
               <span class="titulo-resumen">Resumen y recomendación</span>
               <p>
-                Se identifica una fisura diagonal con apertura máxima de 2.8 mm y propagación activa.
+                Se identifica una fisura diagonal (<span id="pdf-medidas">Longitud: 42.5 cm · Ancho máx.: 2.8 mm · Error: ±0.2 mm</span>) con propagación activa.
                 <strong id="pdf-recomendacion">Intervención inmediata y restricción de acceso en la zona afectada.</strong>
               </p>
               <p style="margin-top:8px; color:#555; font-size:0.7rem;">

@@ -710,6 +710,80 @@
   flex-wrap: wrap;
 }
 
+/* Bloque compacto HU-17: Dimensiones estimadas */
+.caja-medidas-hu17 {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid #CBD5E1;
+}
+
+.cabecera-medidas-hu17 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.titulo-medidas-hu17 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--azul-marino);
+}
+
+.fila-medidas-hu17 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dato-medida {
+  background-color: #FFFFFF;
+  border: 1px solid #D5DCE6;
+  border-radius: 7px;
+  padding: 7px 9px;
+}
+
+.dato-medida span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748B;
+}
+
+.dato-medida strong {
+  font-size: 0.92rem;
+  color: var(--azul-marino);
+  font-weight: 800;
+}
+
+.box-ref-escala {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.fila-ref-escala {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fila-ref-escala select,
+.fila-ref-escala input {
+  flex: 1;
+  min-width: 110px;
+  padding: 6px 8px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  background-color: #FFFFFF;
+}
+
 @media (max-width: 960px) {
   .fila-cajas-simuladas {
     grid-template-columns: 1fr;
