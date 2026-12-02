@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Datos simples de ejemplo para reportes (solo en memoria, se reinician al recargar)
   const inspecciones = [
-    { id: 104, proyecto: 'Residencial Torre Norte', estructura: 'Torre Norte - Bloque A', titulo: 'Fisura crítica en departamento', tipoDano: 'Fisura', severidad: 'critico', anchoMm: 2.8, longitudCm: 48, fecha: '2026-03-22', ubicacion: 'Los Olivos', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: true, recomendacion: 'Intervención inmediata y restricción de acceso.' },
-    { id: 103, proyecto: 'Mantenimiento Puente Este', estructura: 'Puente Peatonal Este', titulo: 'Fisura moderada en estribo', tipoDano: 'Fisura', severidad: 'moderado', anchoMm: 1.1, longitudCm: 29, fecha: '2026-03-18', ubicacion: 'SJL', inspector: 'Manuel Mendoza', estado: 'En reparación', nuevo: true, recomendacion: 'Reparación programada con sellado.' },
-    { id: 102, proyecto: 'Residencial Torre Norte', estructura: 'Sótano 1', titulo: 'Filtración leve en techo', tipoDano: 'Filtración', severidad: 'leve', anchoMm: 0.3, longitudCm: 14, fecha: '2026-02-24', ubicacion: 'Los Olivos', inspector: 'Manuel Mendoza', estado: 'Resuelto', nuevo: false, recomendacion: 'Monitoreo preventivo.' },
-    { id: 101, proyecto: 'Mantenimiento Puente Este', estructura: 'Muro Contención Norte', titulo: 'Desprendimiento en muro', tipoDano: 'Desprendimiento', severidad: 'critico', anchoMm: 2.2, longitudCm: 37, fecha: '2026-02-14', ubicacion: 'SJL', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: true, recomendacion: 'Intervención inmediata.' },
-    { id: 100, proyecto: 'Vía Expresa Sur', estructura: 'Tramo Km 12', titulo: 'Desgaste en pavimento', tipoDano: 'Desgaste', severidad: 'moderado', anchoMm: 0.9, longitudCm: 62, fecha: '2026-01-20', ubicacion: 'Surco', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: false, recomendacion: 'Bacheo y sellado programado.' }
+    { id: 104, proyecto: 'Residencial Torre Norte', estructura: 'Torre Norte - Bloque A', titulo: 'Fisura crítica en departamento', tipoDano: 'Fisura', severidad: 'critico', anchoMm: 2.8, longitudCm: 48, fecha: '2026-03-22', ubicacion: 'Los Olivos', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: true, imagen: '../assets/images/grieta104.png', recomendacion: 'Intervención inmediata y restricción de acceso.' },
+    { id: 103, proyecto: 'Mantenimiento Puente Este', estructura: 'Puente Peatonal Este', titulo: 'Fisura moderada en estribo', tipoDano: 'Fisura', severidad: 'moderado', anchoMm: 1.1, longitudCm: 29, fecha: '2026-03-18', ubicacion: 'SJL', inspector: 'Manuel Mendoza', estado: 'En reparación', nuevo: true, imagen: '../assets/images/grieta103.png', recomendacion: 'Reparación programada con sellado.' },
+    { id: 102, proyecto: 'Residencial Torre Norte', estructura: 'Sótano 1', titulo: 'Filtración leve en techo', tipoDano: 'Filtración', severidad: 'leve', anchoMm: 0.3, longitudCm: 14, fecha: '2026-02-24', ubicacion: 'Los Olivos', inspector: 'Manuel Mendoza', estado: 'Resuelto', nuevo: false, imagen: '../assets/images/grieta102.png', recomendacion: 'Monitoreo preventivo.' },
+    { id: 101, proyecto: 'Mantenimiento Puente Este', estructura: 'Muro Contención Norte', titulo: 'Desprendimiento en muro', tipoDano: 'Desprendimiento', severidad: 'critico', anchoMm: 2.2, longitudCm: 37, fecha: '2026-02-14', ubicacion: 'SJL', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: true, imagen: '../assets/images/grieta101.png', recomendacion: 'Intervención inmediata.' },
+    { id: 100, proyecto: 'Vía Expresa Sur', estructura: 'Tramo Km 12', titulo: 'Desgaste en pavimento', tipoDano: 'Desgaste', severidad: 'moderado', anchoMm: 0.9, longitudCm: 62, fecha: '2026-01-20', ubicacion: 'Surco', inspector: 'Jorge Quispe', estado: 'Pendiente', nuevo: false, imagen: '../assets/images/grieta100.png', recomendacion: 'Bacheo y sellado programado.' }
   ];
 
   const historialInformes = [
@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
       inspector: usuario.nombres,
       estado: 'Pendiente',
       nuevo: true,
+      imagen: '../assets/images/grieta104.png',
       recomendacion: 'Reparación programada.'
     });
     renderizar();
@@ -100,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(
           (h) => `
           <article class="tarjeta-hallazgo">
-            <img src="../assets/images/grieta.png" alt="Inspección #${h.id}" class="tarjeta-hallazgo-img">
+            <img src="${h.imagen}" alt="Inspección #${h.id}" class="tarjeta-hallazgo-img">
             <div class="tarjeta-hallazgo-cuerpo">
               <div class="fila-chips-hallazgo">
                 <span class="chip-sev chip-${h.severidad}">${h.severidad}</span>
